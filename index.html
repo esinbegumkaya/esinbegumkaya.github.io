@@ -982,10 +982,10 @@ html:not(.deck) .rail{display:none}
 
 <div class="project" id="p-hotel" data-project="hotel" hidden>
 <!-- 6 · Hotel opener -->
-<section class="slide w-hotel" id="s-hotel" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Kervan" data-title-en="Kervan">
+<section class="slide w-hotel" id="s-hotel" data-chapter="Roomly" data-chapter-en="Roomly" data-title="Roomly" data-title-en="Roomly">
   <div class="stage split">
     <div class="col stack" style="--gap:20px">
-      <h2 class="wordmark long">Kervan</h2>
+      <h2 class="wordmark long">Roomly</h2>
       <p class="lede" data-en="A hotel booking app built on 35 real hotels in six Turkish cities, and the automation that tests it at every layer, from the API to the browser.">Türkiye'nin altı şehrindeki 35 gerçek otelle kurulmuş bir rezervasyon uygulaması ve onu API'den tarayıcıya kadar her katmanda test eden otomasyon.</p>
       <p class="body opt" data-en="A React front end and a REST API on JSON Server, tested by a Postman collection run with Newman, API contract tests, 24 end-to-end Selenium scenarios and an axe-core accessibility audit. Search, filters, sorting, room capacity, the price breakdown and cancelling a booking are all covered. Hotel names are real; prices and ratings are demo data.">React arayüz ve JSON Server üzerinde REST API; Newman ile koşan Postman koleksiyonu, API sözleşme testleri, Selenium ile 24 uçtan uca senaryo ve axe-core erişilebilirlik denetimiyle test ediliyor. Arama, filtreler, sıralama, oda kapasitesi, fiyat dökümü ve rezervasyon iptali kapsamda. Otel adları gerçek, fiyat ve puanlar demo verisi.</p>
       <div class="metrics three">
@@ -1000,34 +1000,34 @@ html:not(.deck) .rail{display:none}
       </div>
     </div>
     <div class="col">
-      <figure class="frame bleed-right"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">hotel-booking-demo-ui.onrender.com</span></div><img src="assets/kervan_home.webp" alt="Kervan ana sayfası: İstanbul fotoğraflı giriş ve destinasyon kartları" data-en-alt="Kervan home page: an Istanbul hero with destination cards" loading="lazy" class="zoomable" data-lb="hotel" data-lb-i="0"></figure>
+      <figure class="frame bleed-right"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">hotel-booking-demo-ui.onrender.com</span></div><img src="assets/roomly_home.webp" alt="Roomly ana sayfası: İstanbul fotoğraflı giriş ve destinasyon kartları" data-en-alt="Roomly home page: an Istanbul hero with destination cards" loading="lazy" class="zoomable" data-lb="hotel" data-lb-i="0"></figure>
     </div>
   </div>
 </section>
 
 <!-- 7 · Hotel map -->
-<section class="slide w-hotel" id="s-hotel-mimari" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Sistem haritası" data-title-en="System map">
+<section class="slide w-hotel" id="s-hotel-mimari" data-chapter="Roomly" data-chapter-en="Roomly" data-title="Sistem haritası" data-title-en="System map">
   <div class="stage center">
     <div class="split even" style="height:auto;align-items:end">
       <h2 class="title" data-en="The app and its tests on one map.">Uygulama ve testleri aynı haritada.</h2>
       <p class="body" data-en="Tests enter through two doors: Postman and the contract tests go straight to the API, Selenium goes through a real browser to the UI. GitHub Actions resets the data and runs every layer on each change. Pick a component.">Testler iki kapıdan giriyor: Postman ve sözleşme testleri doğrudan API'ye, Selenium gerçek bir tarayıcı üzerinden arayüze. GitHub Actions her değişiklikte veriyi sıfırlayıp tüm katmanları koşuyor. Bir bileşen seç.</p>
     </div>
     <div class="diagram-wrap">
-      <div class="diagram" id="hotelDiagram" role="group" aria-label="Kervan sistem haritası" data-en-aria-label="Kervan system map"></div>
+      <div class="diagram" id="hotelDiagram" role="group" aria-label="Roomly sistem haritası" data-en-aria-label="Roomly system map"></div>
       <div class="ddetail" aria-live="polite" id="hotelDetail"></div>
     </div>
   </div>
 </section>
 
 <!-- 8 · Hotel flow -->
-<section class="slide w-hotel" id="s-hotel-akis" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Akış, ekran ekran" data-title-en="Screen by screen">
+<section class="slide w-hotel" id="s-hotel-akis" data-chapter="Roomly" data-chapter-en="Roomly" data-title="Akış, ekran ekran" data-title-en="Screen by screen">
   <div class="stage split" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)">
     <div class="col stack" style="--gap:20px">
       <h2 class="title" data-en="The flow, screen by screen.">Akış, ekran ekran.</h2>
       <ol class="steps" id="hotelSteps" aria-label="Rezervasyon akışı adımları" data-en-aria-label="Booking flow steps"></ol>
     </div>
     <div class="col viewer">
-      <figure class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url" id="hotelUrl">hotel-booking-demo-ui.onrender.com</span></div><img id="hotelView" src="assets/kervan_home.webp" alt="" loading="lazy" class="zoomable"></figure>
+      <figure class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url" id="hotelUrl">hotel-booking-demo-ui.onrender.com</span></div><img id="hotelView" src="assets/roomly_home.webp" alt="" loading="lazy" class="zoomable"></figure>
     </div>
   </div>
 </section>
@@ -1390,13 +1390,13 @@ const G = {
     {src:'assets/recall_settings.webp', t:L('Ayarlar','Settings'), d:L('Model ve çalışma zamanı yapılandırması.','Model and runtime configuration.')}
   ],
   hotel: [
-    {src:'assets/kervan_home.webp', t:L('Destinasyonlar','Destinations'), d:L('Altı şehir ve en yüksek puanlı oteller; kart şehri aramaya taşır.','Six cities and the top-rated hotels; a card carries its city into the search.'), url:'hotel-booking-demo-ui.onrender.com'},
-    {src:'assets/kervan_search.webp', t:L('Arama','Search'), d:L('Şehir, tarih ve kişi sayısı; geçmiş tarih ve 30 geceyi aşan konaklama reddedilir.','City, dates and party size; past dates and stays over 30 nights are rejected.'), url:'hotel-booking-demo-ui.onrender.com/#/search'},
-    {src:'assets/kervan_results.webp', t:L('Sonuçlar ve filtreler','Results and filters'), d:L('Fiyat, yıldız, puan, olanak ve ücretsiz iptal filtreleri; fiyata ve puana göre sıralama.','Price, star, rating, amenity and free-cancellation filters; sort by price or rating.'), url:'hotel-booking-demo-ui.onrender.com/#/results'},
-    {src:'assets/kervan_booking.webp', t:L('Oda ve misafir','Room and guest'), d:L('Kapasitesi yetmeyen odalar kapanır, fiyat dökümü gece sayısıyla hesaplanır.','Rooms too small for the party are disabled; the price breakdown follows the number of nights.'), url:'hotel-booking-demo-ui.onrender.com/#/booking'},
-    {src:'assets/kervan_confirmation.webp', t:L('Onay','Confirmation'), d:L('Rezervasyon numarası ve konaklama özeti.','The reservation ID and a summary of the stay.'), url:'hotel-booking-demo-ui.onrender.com/#/confirmation'},
-    {src:'assets/kervan_manage.webp', t:L('Rezervasyonu yönet','Manage booking'), d:L('Numara ve e-postayla bulunur, sayfa içi onayla iptal edilir.','Found by ID and email, cancelled with an inline confirmation.'), url:'hotel-booking-demo-ui.onrender.com/#/manage'},
-    {src:'assets/kervan_tests.webp', t:L('Test koşusu','Test run'), d:L('npm run test:ci: birim ve veri 28/28, Newman 86/86, sözleşme 11/11, Selenium 24/24.','npm run test:ci: unit and data 28/28, Newman 86/86, contract 11/11, Selenium 24/24.'), url:'npm run test:ci'}
+    {src:'assets/roomly_home.webp', t:L('Destinasyonlar','Destinations'), d:L('Altı şehir ve en yüksek puanlı oteller; kart şehri aramaya taşır.','Six cities and the top-rated hotels; a card carries its city into the search.'), url:'hotel-booking-demo-ui.onrender.com'},
+    {src:'assets/roomly_search.webp', t:L('Arama','Search'), d:L('Şehir, tarih ve kişi sayısı; geçmiş tarih ve 30 geceyi aşan konaklama reddedilir.','City, dates and party size; past dates and stays over 30 nights are rejected.'), url:'hotel-booking-demo-ui.onrender.com/#/search'},
+    {src:'assets/roomly_results.webp', t:L('Sonuçlar ve filtreler','Results and filters'), d:L('Fiyat, yıldız, puan, olanak ve ücretsiz iptal filtreleri; fiyata ve puana göre sıralama.','Price, star, rating, amenity and free-cancellation filters; sort by price or rating.'), url:'hotel-booking-demo-ui.onrender.com/#/results'},
+    {src:'assets/roomly_booking.webp', t:L('Oda ve misafir','Room and guest'), d:L('Kapasitesi yetmeyen odalar kapanır, fiyat dökümü gece sayısıyla hesaplanır.','Rooms too small for the party are disabled; the price breakdown follows the number of nights.'), url:'hotel-booking-demo-ui.onrender.com/#/booking'},
+    {src:'assets/roomly_confirmation.webp', t:L('Onay','Confirmation'), d:L('Rezervasyon numarası ve konaklama özeti.','The reservation ID and a summary of the stay.'), url:'hotel-booking-demo-ui.onrender.com/#/confirmation'},
+    {src:'assets/roomly_manage.webp', t:L('Rezervasyonu yönet','Manage booking'), d:L('Numara ve e-postayla bulunur, sayfa içi onayla iptal edilir.','Found by ID and email, cancelled with an inline confirmation.'), url:'hotel-booking-demo-ui.onrender.com/#/manage'},
+    {src:'assets/roomly_tests.webp', t:L('Test koşusu','Test run'), d:L('npm run test:ci: birim ve veri 28/28, Newman 86/86, sözleşme 11/11, Selenium 24/24.','npm run test:ci: unit and data 28/28, Newman 86/86, contract 11/11, Selenium 24/24.'), url:'npm run test:ci'}
   ],
   sealed: [
     {src:L('assets/sealed_lab_tr.webp','assets/sealed_lab_en.webp'), t:L('Laboratuvar','The lab'), d:L('Alice ve Bob ortada senin kontrol ettiğin relay ile konuşuyor; her mesaj yeni bir anahtarla mühürleniyor.','Alice and Bob talk through a relay you control; every message is sealed with a fresh key.'), url:'esinbegumkaya.com/Sealed'},
@@ -1520,7 +1520,7 @@ function makeDiagram(host, detailHost, spec, chipsHost){
 const hotelDiagram = makeDiagram($('#hotelDiagram'), $('#hotelDetail'), {
   start: 'api',
   nodes: {
-    ui: {t:L('Arayüz','Front end'), s:'React + Vite', d:L('Kervan arayüzü: destinasyonlar, arama, filtreler, oda seçimi, onay ve rezervasyon yönetimi. Doğrulama kuralları saf fonksiyonlarda; 16 birim testi bunları tarayıcı olmadan sınar.','The Kervan front end: destinations, search, filters, room choice, confirmation and managing a booking. Validation rules live in pure functions that 16 unit tests check without a browser.')},
+    ui: {t:L('Arayüz','Front end'), s:'React + Vite', d:L('Roomly arayüzü: destinasyonlar, arama, filtreler, oda seçimi, onay ve rezervasyon yönetimi. Doğrulama kuralları saf fonksiyonlarda; 16 birim testi bunları tarayıcı olmadan sınar.','The Roomly front end: destinations, search, filters, room choice, confirmation and managing a booking. Validation rules live in pure functions that 16 unit tests check without a browser.')},
     api: {t:'REST API', s:'JSON Server', d:L('Mock backend. /hotels, /cities ve /bookings uç noktaları; sayfalama, sıralama ve X-Total-Count başlığı. Rezervasyonlar için GET, POST, PUT ve DELETE.','A mock back end with /hotels, /cities and /bookings, plus pagination, sorting and the X-Total-Count header. Bookings support GET, POST, PUT and DELETE.')},
     db: {t:'seed.json', s:L('üretilen veri','generated data'), d:L('35 gerçek otel adı ve 6 şehirden, sabit tohumlu bir üreteçle oda, fiyat ve puan üretilir. 12 veri ve yapılandırma testi tutarlılığı denetler; db:reset her koşudan önce veriyi sıfırlar.','Rooms, prices and ratings are generated with a fixed seed from 35 real hotel names in 6 cities. 12 data and config tests check consistency, and db:reset restores the data before every run.')},
     postman: {t:L('API testleri','API tests'), s:'Postman + Newman', d:L('20 istek, 86 assertion: durum kodları, şema, sayfalama, pozitif, negatif ve sınır durumları. Yanında node:test ile 11 sözleşme testi API\'nin şeklini ayrıca kilitler.','20 requests and 86 assertions: status codes, schema, pagination, positive, negative and edge cases. Alongside them, 11 contract tests in node:test pin down the API\'s shape.')},
@@ -2473,9 +2473,9 @@ const PROJECTS = [
   {id:'sealed', world:'w-systems', title:'Sealed', cat:L('Ağ güvenliği, kriptografi','Network security, cryptography'),
    sum:L('Uçtan uca şifreli mesajlaşma ve saldırıları canlı deneyebildiğin bir tarayıcı laboratuvarı.','End-to-end encrypted messaging, with a browser lab where you can try the attacks live.'),
    preview:{type:'img', src:L('assets/sealed_preview_tr.webp','assets/sealed_preview_en.webp'), pos:'center'}},
-  {id:'hotel', world:'w-hotel', title:'Kervan', cat:L('Test otomasyonu, otel rezervasyonu','Test automation, hotel booking'),
+  {id:'hotel', world:'w-hotel', title:'Roomly', cat:L('Test otomasyonu, otel rezervasyonu','Test automation, hotel booking'),
    sum:L("35 gerçek otelli bir rezervasyon uygulaması; API'den tarayıcıya dört katmanda test ediliyor.",'A booking app with 35 real hotels, tested on four layers from the API to the browser.'),
-   preview:{type:'img', src:'assets/kervan_results.webp'}},
+   preview:{type:'img', src:'assets/roomly_results.webp'}},
   {id:'skin', world:'w-skin', title:'Skin Cancer Detection', cat:L('Derin öğrenme, bitirme projesi','Deep learning, graduation project'),
    sum:L('Üç veri kaynağını tek tahminde birleştiren çok modlu sınıflandırma.','Multimodal classification that fuses three data sources into one prediction.'),
    preview:{type:'skin'}},
