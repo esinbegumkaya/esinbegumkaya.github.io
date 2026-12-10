@@ -47,18 +47,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .w-hotel  {--bg:#D9EAEF;--ink:#0D3343;--muted:#46697A;--accent:#0A7A9C;--accent-text:#08627E;--line:rgba(13,51,67,.16);--surface:#F4FAFC;--on-accent:#fff}
 .w-skin   {--bg:#F2E5E3;--ink:#3B1C24;--muted:#7A5760;--accent:#B02E4E;--accent-text:#9C2442;--line:rgba(59,28,36,.15);--surface:#FBF5F4;--on-accent:#fff}
 .w-systems{--bg:#0F2A2C;--ink:#E2F2EC;--muted:#93B8AF;--accent:#8FE3C0;--accent-text:#9FEACB;--line:rgba(226,242,236,.15);--surface:#163A3D;--on-accent:#0B2022}
-.w-herobot{--bg:#ECE6F8;--ink:#28195C;--muted:#655891;--accent:#6A3FD8;--accent-text:#5A30C4;--line:rgba(40,25,92,.14);--surface:#FAF8FE;--on-accent:#fff}
 .w-mirror {--bg:#0B1535;--ink:#E5EDFF;--muted:#93A2CB;--accent:#6FB4FF;--accent-text:#8CC3FF;--line:rgba(229,237,255,.15);--surface:#13204A;--on-accent:#081230}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .w-paper  {--bg:#16152B;--ink:#ECEBF7;--muted:#A5A2C2;--accent:#A89CFF;--accent-text:#B8AEFF;--line:rgba(236,235,247,.14);--surface:#211F3C;--on-accent:#16152B}
   :root:not([data-theme="light"]) .w-hotel  {--bg:#0C2A36;--ink:#DCEFF5;--muted:#8DB2C0;--accent:#4FC3E3;--accent-text:#6FD0EA;--line:rgba(220,239,245,.15);--surface:#123745;--on-accent:#06202A}
   :root:not([data-theme="light"]) .w-skin   {--bg:#2A1519;--ink:#F6E6E8;--muted:#C49EA6;--accent:#F07A95;--accent-text:#F59AAE;--line:rgba(246,230,232,.15);--surface:#3A1E24;--on-accent:#2A1519}
-  :root:not([data-theme="light"]) .w-herobot{--bg:#1C1438;--ink:#EEE8FF;--muted:#AB9FD8;--accent:#A98BFF;--accent-text:#BBA3FF;--line:rgba(238,232,255,.14);--surface:#281D4E;--on-accent:#1C1438}
 }
 :root[data-theme="dark"] .w-paper  {--bg:#16152B;--ink:#ECEBF7;--muted:#A5A2C2;--accent:#A89CFF;--accent-text:#B8AEFF;--line:rgba(236,235,247,.14);--surface:#211F3C;--on-accent:#16152B}
 :root[data-theme="dark"] .w-hotel  {--bg:#0C2A36;--ink:#DCEFF5;--muted:#8DB2C0;--accent:#4FC3E3;--accent-text:#6FD0EA;--line:rgba(220,239,245,.15);--surface:#123745;--on-accent:#06202A}
 :root[data-theme="dark"] .w-skin   {--bg:#2A1519;--ink:#F6E6E8;--muted:#C49EA6;--accent:#F07A95;--accent-text:#F59AAE;--line:rgba(246,230,232,.15);--surface:#3A1E24;--on-accent:#2A1519}
-:root[data-theme="dark"] .w-herobot{--bg:#1C1438;--ink:#EEE8FF;--muted:#AB9FD8;--accent:#A98BFF;--accent-text:#BBA3FF;--line:rgba(238,232,255,.14);--surface:#281D4E;--on-accent:#1C1438}
 
 /* ───────── Chrome ───────── */
 .chrome{position:fixed;inset:0 0 auto 0;z-index:40;padding:calc(env(safe-area-inset-top,0px) + 18px) var(--gutter) 0;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;color:var(--ink);transition:color .5s var(--ease)}
@@ -250,12 +247,6 @@ kbd{font-family:var(--ui);font-size:12px;min-width:24px;height:24px;display:inli
 .flow span{display:block;font-size:14px;color:var(--muted);line-height:1.45}
 .aside-card{border-top:1px solid var(--line);padding-top:16px}
 
-/* Herobot phones */
-.phones{position:relative;height:min(64vh,560px);display:flex;justify-content:center;align-items:center}
-.phone{position:absolute;width:clamp(120px,13vw,200px);aspect-ratio:9/18.5;border-radius:24px;padding:6px;background:#1a1330;box-shadow:0 30px 60px -30px rgba(30,10,80,.6);transition:transform .45s var(--ease),z-index 0s;transform:translateX(calc(var(--k) * 58%)) rotate(calc(var(--k) * 5deg)) translateY(calc(var(--a) * 18px))}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:19px;background:#fff}
-.phone.front{z-index:6;transform:translateX(calc(var(--k) * 58%)) translateY(-14px) scale(1.08)}
-.phone-caption{position:absolute;left:0;right:0;bottom:-6px;text-align:center;font-size:14px;color:var(--muted)}
 
 /* Mirror */
 .tunnel{position:absolute;right:-12vw;top:50%;width:min(95vh,60vw);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;opacity:.9}
@@ -324,8 +315,6 @@ kbd{font-family:var(--ui);font-size:12px;min-width:24px;height:24px;display:inli
 .certs{grid-template-rows:repeat(4,auto);grid-auto-flow:column}
 .contact .k,.contact .v{display:block}
 .logo img{max-height:40px;max-width:100%}
-.phone{background:none;padding:0;box-shadow:none;border-radius:0;filter:drop-shadow(0 26px 30px rgba(30,10,80,.35))}
-.phone img{object-fit:contain;border-radius:0;background:none}
 .thanks{margin-top:.1em}
 
 .lang-btn{font-weight:650;letter-spacing:.02em;min-width:52px;justify-content:center}
@@ -354,10 +343,14 @@ html.home-mode{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 .hero-side .lede{max-width:34ch}
 .hero-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1360px;margin:0 auto;padding:0 var(--gutter);font-size:14px;color:var(--muted)}
 
-.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mq-track{display:flex;gap:18px;width:max-content;padding:6px 0 10px;animation:mq var(--dur,70s) linear infinite}
-@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
-.marquee:hover .mq-track,.marquee:focus-within .mq-track,.marquee.paused .mq-track{animation-play-state:paused}
+.marquee{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.dragging{cursor:grabbing}
+.marquee.dragging .pcard{pointer-events:none}
+.pcard img{-webkit-user-drag:none}
+.mq-track{display:flex;gap:18px;width:max-content;padding:6px 0 10px}
+.mq-ctrls{display:flex;align-items:center;gap:6px}
+.mq-ctrls .stepper{width:38px;height:38px}
 .pcard{flex:0 0 auto;width:clamp(270px,27vw,410px);text-align:left;background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 12px 16px;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .pcard:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(20,20,60,.5)}
 .pv{position:relative;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:var(--surface)}
@@ -421,9 +414,7 @@ html:not(.deck) .rail{display:none}
   .rail{justify-content:flex-end}
 }
 @media (prefers-reduced-motion:reduce){
-  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
-  .mq-track{animation:none}
-  .mq-track [aria-hidden="true"]{display:none}
+  .marquee{-webkit-mask-image:none;mask-image:none}
   #mqToggle{display:none}
 }
 
@@ -475,14 +466,11 @@ html:not(.deck) .rail{display:none}
   .portrait{height:auto;width:100%;max-width:440px}
   .term-stack{height:auto;display:grid;gap:10px}
   .term-stack button{position:static;width:100%;transform:none!important}
-  .phones{height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding-bottom:28px}
-  .phone{position:static;width:auto;transform:none!important;border-radius:14px;padding:3px}
   .tunnel{display:none}
   .tl li{grid-template-columns:1fr;gap:8px}
   .tl .logo{justify-self:start;width:150px}
   .certs{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
   .stage.center{display:block}
-  .phone{padding:0;border-radius:0}
   .skills{grid-template-columns:1fr 1fr}
   .contact{grid-template-columns:1fr}
   .pipe-groups{display:none}
@@ -507,7 +495,6 @@ html:not(.deck) .rail{display:none}
   .tl li{padding:10px 0}
   .certs div span{display:none}
   .opt{display:none}
-  .phones{height:52vh}
 }
 @media (hover:none){.keyhint{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -687,6 +674,99 @@ html:not(.deck) .rail{display:none}
   .plc-file{display:none}
   .plc-ed-bar select{flex:1}
 }
+
+/* ───────── HealthApp ───────── */
+.w-health {--bg:#F1EBF8;--ink:#221A4D;--muted:#5F5687;--accent:#6247D6;--accent-text:#5338C4;--line:rgba(34,26,77,.13);--surface:#FCFAFE;--on-accent:#fff;--live:#1E8A4F;--wip:#B8740A}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .w-health{--bg:#191433;--ink:#EDE8FF;--muted:#A79FD2;--accent:#A693FF;--accent-text:#B8A9FF;--line:rgba(237,232,255,.14);--surface:#241D47;--on-accent:#191433;--live:#5FD08F;--wip:#F0B048}
+}
+:root[data-theme="dark"] .w-health{--bg:#191433;--ink:#EDE8FF;--muted:#A79FD2;--accent:#A693FF;--accent-text:#B8A9FF;--line:rgba(237,232,255,.14);--surface:#241D47;--on-accent:#191433;--live:#5FD08F;--wip:#F0B048}
+
+.health-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.4vw,36px);align-items:center}
+.hphone{display:block;cursor:zoom-in;filter:drop-shadow(0 30px 34px rgba(40,20,90,.28));transition:transform .3s var(--ease)}
+.hphone:hover{transform:translateY(-4px)}
+.hphone img{height:min(64vh,600px);width:auto;max-width:none}
+.release{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2vw,28px);max-width:440px;box-shadow:0 30px 60px -36px rgba(40,20,90,.35)}
+.release-k{font-size:14px;color:var(--muted);margin-bottom:14px}
+.lane{padding:16px 0 18px;border-top:1px solid var(--line)}
+.lane-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.lane-hd h3{font-size:clamp(20px,1.7vw,26px);letter-spacing:-.02em}
+.state{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:600}
+.state i{width:9px;height:9px;border-radius:50%;background:currentColor}
+.lane.live .state{color:var(--live);background:color-mix(in srgb,var(--live) 14%,transparent)}
+.lane.live .state i{box-shadow:0 0 0 4px color-mix(in srgb,var(--live) 22%,transparent)}
+.lane.wip .state{color:var(--wip);background:color-mix(in srgb,var(--wip) 14%,transparent)}
+.lane.wip .state i{animation:wipPulse 1.8s ease-in-out infinite}
+@keyframes wipPulse{50%{opacity:.35}}
+.lane-bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden;margin-bottom:10px}
+.lane-bar b{display:block;height:100%;border-radius:inherit}
+.lane.live .lane-bar b{width:100%;background:var(--live)}
+.lane.wip .lane-bar b{width:100%;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--wip) 55%,transparent) 0 8px,color-mix(in srgb,var(--wip) 22%,transparent) 8px 16px);background-size:22.6px 100%;animation:wipStripes 1.2s linear infinite}
+@keyframes wipStripes{to{background-position:22.6px 0}}
+.release-facts{margin-top:4px}
+.release-facts dt,.release-facts dd{font-size:14.5px;padding-top:9px;padding-bottom:9px}
+
+.hpanel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,2.6vw,36px);min-height:min(62vh,540px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,2.4vw,36px);align-items:center;overflow:hidden}
+.hp-text{display:flex;flex-direction:column;gap:16px;align-self:stretch}
+.hp-figs{position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+.hp-figs button{display:block;cursor:zoom-in;filter:drop-shadow(0 22px 26px rgba(40,20,90,.25))}
+.hp-figs img{height:min(54vh,480px);width:auto;max-width:none;transition:opacity .25s}
+.hp-figs.two button+button{margin-left:-14%;transform:translateY(22px) scale(.9);transform-origin:left center;z-index:-1;position:relative;opacity:.95}
+.hpanel .k{font-size:14px;color:var(--muted)}
+.hpanel h3{font-size:clamp(28px,2.8vw,42px);letter-spacing:-.025em;line-height:1.02}
+.hpanel .big{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.hp-figs.two{isolation:isolate}
+.hpanel .big b{font-family:var(--display);font-weight:650;font-size:clamp(44px,4.6vw,72px);line-height:.9;letter-spacing:-.03em;color:var(--accent-text)}
+.hpanel .big span{font-size:15px;color:var(--muted);max-width:24ch}
+.hpanel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hpanel li{position:relative;padding-left:22px;font-family:var(--serif);font-size:clamp(16px,1.15vw,18px);line-height:1.45}
+.hpanel li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:3px;background:var(--accent)}
+
+.hshots{display:flex;gap:14px;overflow-x:auto;padding:clamp(20px,4vh,40px) 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.hshots button{flex:0 0 auto;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 40px -26px rgba(40,20,90,.45);transition:transform .25s var(--ease)}
+.hshots button:hover{transform:translateY(-4px)}
+.hshots img{height:min(54vh,520px);width:auto;max-width:none;aspect-ratio:1/2}
+.hshots figcaption{padding:8px 12px;font-size:13px;text-align:left}
+
+
+@media (max-width:880px),(max-height:640px){
+  .health-hero{grid-template-columns:1fr;justify-items:center}
+  .hphone img{height:min(560px,120vw)}
+  .release{max-width:none;width:100%}
+  .hpanel{min-height:0;grid-template-columns:1fr}
+  .hp-figs img{height:min(460px,110vw)}
+  .hshots img{height:420px}
+}
+
+.htrio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,52px);margin-top:clamp(18px,3.4vh,36px);align-items:start}
+.htrio figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.htrio .hphone img{height:min(48vh,470px)}
+.htrio figcaption{max-width:34ch;text-align:center}
+.htrio figcaption b{display:block;font-family:var(--display);font-weight:650;font-size:clamp(19px,1.6vw,24px);letter-spacing:-.015em}
+.htrio figcaption span{display:block;font-size:14.5px;line-height:1.45;color:var(--muted);margin-top:4px}
+@media (max-width:880px),(max-height:640px){
+  .htrio{grid-template-columns:1fr;gap:40px}
+  .htrio .hphone img{height:min(520px,115vw)}
+}
+
+/* Official store badges: shown once the files exist in assets/, otherwise the text stays */
+[data-badge] .store-badge{display:none}
+[data-badge].has-badge .store-badge{display:block}
+[data-badge].has-badge .badge-fallback{display:none}
+.lane-hd .store-badge{height:40px;width:auto}
+.store-link{display:none}
+.store-link.has-badge{display:inline-block;transition:transform .2s var(--ease)}
+.store-link.has-badge:hover{transform:translateY(-2px)}
+.store-link .store-badge{height:52px;width:auto}
+.links:has(.store-link.has-badge) .badge-fallback-btn{display:none}
+@media (max-height:760px) and (min-width:881px) and (min-height:641px){
+  .htrio{margin-top:14px;gap:28px}
+  .htrio .hphone img{height:min(40vh,470px)}
+  .htrio figcaption{gap:0}
+  .htrio figcaption b{font-size:18px}
+  .htrio figcaption span{font-size:13.5px;line-height:1.4}
+  .health-hero .hphone img{height:min(58vh,600px)}
+}
 </style>
 </head>
 <body class="w-paper">
@@ -728,7 +808,11 @@ html:not(.deck) .rail{display:none}
     <div class="marquee" id="marquee" aria-label="Öne çıkan projeler" data-en-aria-label="Featured projects"><div class="mq-track" id="mqTrack"></div></div>
     <div class="hero-meta">
       <span id="projCount"></span>
+      <div class="mq-ctrls">
+        <button class="stepper" type="button" id="mqPrev" aria-label="Önceki proje" data-en-aria-label="Previous project"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4L6 9l5 5"/></svg></button>
+        <button class="stepper" type="button" id="mqNext" aria-label="Sonraki proje" data-en-aria-label="Next project"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4l5 5-5 5"/></svg></button>
       <button class="icon-btn" type="button" id="mqToggle" aria-pressed="false"><svg viewBox="0 0 16 16" fill="currentColor" id="mqIcon"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><span id="mqLabel"></span></button>
+      </div>
     </div>
   </section>
 
@@ -1085,6 +1169,97 @@ html:not(.deck) .rail{display:none}
 </section>
 </div>
 
+<div class="project" id="p-healthapp" data-project="healthapp" hidden>
+<!-- HealthApp opener -->
+<section class="slide w-health" id="s-health" data-chapter="HealthApp" data-chapter-en="HealthApp" data-title="HealthApp" data-title-en="HealthApp">
+  <div class="stage split">
+    <div class="col stack" style="--gap:20px">
+      <h2 class="wordmark long">HealthApp</h2>
+      <p class="lede" data-en="Build habits, track your water and steps, and take on goals together with family and friends.">Alışkanlık kur, suyunu ve adımlarını takip et, hedeflere ailen ve arkadaşlarınla birlikte ulaş.</p>
+      <p class="body opt" data-en="A mobile wellness app I designed and published myself: habits with streaks and XP, a garden that grows when you hit your water goal, step and workout tracking, meal and weight logging, and a weekly league with friends. No ads, no tracking, no data sales.">Kendi tasarlayıp yayınladığım bir mobil sağlıklı yaşam uygulaması: seri ve XP'li alışkanlıklar, su hedefini tutturdukça büyüyen bir bahçe, adım ve antrenman takibi, öğün ve kilo kaydı, arkadaşlarla haftalık lig. Reklam yok, takip yok, veri satışı yok.</p>
+      <div class="metrics three">
+        <div class="metric"><b>19</b><span data-en="sports, with GPS for walks, runs and rides">spor dalı, yürüyüş, koşu ve bisiklette GPS</span></div>
+        <div class="metric"><b>12</b><span data-en="languages">dil</span></div>
+        <div class="metric"><b>0</b><span data-en="ads or trackers">reklam ya da takipçi</span></div>
+      </div>
+      <div class="links">
+        <a class="store-link" data-badge href="https://play.google.com/store/apps/details?id=app.healthapp.wellness" target="_blank" rel="noopener" aria-label="Google Play'de aç" data-en-aria-label="Open on Google Play"><img class="store-badge" data-srcs="assets/badge-google-play.svg assets/badge-google-play.png" alt="Google Play'den edinin" data-en-alt="Get it on Google Play"></a>
+        <a class="btn solid badge-fallback-btn" href="https://play.google.com/store/apps/details?id=app.healthapp.wellness" target="_blank" rel="noopener"><span data-en="Open on Google Play">Google Play'de aç</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
+      </div>
+    </div>
+    <div class="col health-hero">
+      <button class="hphone" type="button" data-lb="health" data-lb-i="0" aria-label="Bugün ekranı, büyüt" data-en-aria-label="Today screen, enlarge"><img src="assets/healthapp_today_tr_phone.webp" data-hk="today" alt="HealthApp Bugün ekranı: seri, seviye, su takibi ve karakter bahçesi" data-en-alt="HealthApp Today screen: streak, level, water tracking and the character garden"></button>
+      <div class="release" aria-label="Yayın durumu" data-en-aria-label="Release status">
+        <p class="release-k" data-en="Release status">Yayın durumu</p>
+        <div class="lane live">
+          <div class="lane-hd" data-badge><h3><span class="badge-fallback">Google Play</span><img class="store-badge" data-srcs="assets/badge-google-play.svg assets/badge-google-play.png" alt="Google Play"></h3><span class="state"><i aria-hidden="true"></i><span data-en="Live">Yayında</span></span></div>
+          <div class="lane-bar" aria-hidden="true"><b></b></div>
+          <p class="small" data-en="Android. Updated on 9 December 2026 with a new garden, redesigned screens and 10 more languages.">Android. 9 Aralık 2026'da yeni bahçe, yenilenen ekranlar ve 10 yeni dille güncellendi.</p>
+        </div>
+        <div class="lane wip">
+          <div class="lane-hd" data-badge><h3><span class="badge-fallback">App Store</span><img class="store-badge" data-srcs="assets/badge-app-store.svg assets/badge-app-store.png" alt="App Store"></h3><span class="state"><i aria-hidden="true"></i><span data-en="In progress">Hazırlanıyor</span></span></div>
+          <div class="lane-bar" aria-hidden="true"><b></b></div>
+          <p class="small" data-en="iOS. Getting ready for release on the App Store.">iOS. App Store'da yayına hazırlanıyor.</p>
+        </div>
+        <dl class="facts release-facts">
+          <dt data-en="Category">Kategori</dt><dd data-en="Health and fitness">Sağlık ve fitness</dd>
+          <dt data-en="Age rating">Yaş sınırı</dt><dd>3+</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HealthApp motivation: avatar, habits, badges -->
+<section class="slide w-health" id="s-health-motivasyon" data-chapter="HealthApp" data-chapter-en="HealthApp" data-title="Avatar, alışkanlık, ödül" data-title-en="Avatar, habits, rewards">
+  <div class="stage center">
+    <div class="split even" style="height:auto;align-items:end">
+      <h2 class="title" data-en="A reason to come back every day.">Her gün geri gelmek için bir sebep.</h2>
+      <p class="body" data-en="Motivation is built in three layers: your avatar reflects how your day is going, habits turn into XP and streaks, and badges reward the long run. Click a screen to enlarge it.">Motivasyon üç katmanda kuruluyor: avatarın gününün nasıl geçtiğini yansıtıyor, alışkanlıklar XP'ye ve seriye dönüşüyor, rozetler uzun soluklu emeği ödüllendiriyor. Büyütmek için bir ekrana tıkla.</p>
+    </div>
+    <div class="htrio">
+      <figure>
+        <button class="hphone" type="button" data-lb="health" data-lb-i="0" aria-label="Avatar ekranı, büyüt" data-en-aria-label="Avatar screen, enlarge"><img src="assets/healthapp_today_tr_phone.webp" data-hk="today" alt="Bugün ekranı: bahçedeki avatar, 99 puanlık günlük skor, su halkası" data-en-alt="Today screen: the avatar in its garden, a daily score of 99, the water ring" loading="lazy"></button>
+        <figcaption><b data-en="Avatar">Avatar</b><span data-en="Your character stands in its garden with today's score. Every day the score reaches 85 or more earns a decoration token.">Karakterin, günün puanıyla birlikte bahçesinde duruyor. Puanın 85'i geçtiği her gün bir süs hakkı kazandırıyor.</span></figcaption>
+      </figure>
+      <figure>
+        <button class="hphone" type="button" data-lb="health" data-lb-i="1" aria-label="Alışkanlık ekranı, büyüt" data-en-aria-label="Habits screen, enlarge"><img src="assets/healthapp_habits_tr_phone.webp" data-hk="habits" alt="Alışkanlıklar ekranı: 35 günlük seri, seviye 11, alışkanlık kartları" data-en-alt="Habits screen: a 35-day streak, level 11, habit cards" loading="lazy"></button>
+        <figcaption><b data-en="Habits">Alışkanlıklar</b><span data-en="One tap marks a habit done today. Every check-off adds XP, grows the streak and moves you towards the next level.">Tek dokunuşla bugünkü alışkanlık işaretleniyor. Her işaretleme XP ekliyor, seriyi uzatıyor ve bir sonraki seviyeye taşıyor.</span></figcaption>
+      </figure>
+      <figure>
+        <button class="hphone" type="button" data-lb="health" data-lb-i="2" aria-label="Rozet ekranı, büyüt" data-en-aria-label="Badges screen, enlarge"><img src="assets/healthapp_badges_tr_phone.webp" data-hk="badges" alt="Rozetler ve seviye ekranı: seri, alışkanlık ve XP rozetleri" data-en-alt="Badges and level screen: streak, habit and XP badges" loading="lazy"></button>
+        <figcaption><b data-en="Rewards">Ödül sistemi</b><span data-en="36 illustrated badges across streaks, habits, and XP and levels, from &quot;Warming up&quot; to &quot;One hundred&quot;.">Seri, alışkanlık, XP ve seviye kategorilerinde 36 çizimli rozet; "Isınma turu"ndan "Yüz gün"e kadar.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- HealthApp features -->
+<section class="slide w-health" id="s-health-ozellikler" data-chapter="HealthApp" data-chapter-en="HealthApp" data-title="Uygulamada neler var" data-title-en="What's inside">
+  <div class="stage split" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+    <div class="col stack" style="--gap:20px">
+      <h2 class="title" data-en="Six areas, one daily routine.">Altı alan, tek günlük rutin.</h2>
+      <p class="body" data-en="Each area works on its own, and they feed each other: water grows the garden, streaks unlock decorations, and every check-off counts toward the weekly league. Pick an area.">Her alan tek başına çalışıyor, ama birbirini de besliyor: su bahçeyi büyütüyor, seriler süsleri açıyor, her işaretleme haftalık lige sayılıyor. Bir alan seç.</p>
+      <ol class="steps" id="healthSteps" aria-label="Uygulama alanları" data-en-aria-label="App areas"></ol>
+    </div>
+    <div class="col">
+      <div class="hpanel" id="healthPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HealthApp screens (left out of the deck while HEALTH_SHOTS is empty) -->
+<section class="slide w-health" id="s-health-ekranlar" data-chapter="HealthApp" data-chapter-en="HealthApp" data-title="Ekranlar" data-title-en="Screens">
+  <div class="stage center">
+    <div class="split even" style="height:auto;align-items:end">
+      <h2 class="title" data-en="The app, screen by screen.">Ekran ekran uygulama.</h2>
+      <p class="body" data-en="The store screens from the version on Google Play. Scroll sideways, click one to enlarge it.">Google Play'deki sürümün mağaza ekranları. Yana kaydır, büyütmek için birine tıkla.</p>
+    </div>
+    <div class="hshots" id="healthShots"></div>
+  </div>
+</section>
+</div>
+
 <div class="project" id="p-securechat" data-project="securechat" hidden>
 <!-- 11 · Systems -->
 <section class="slide w-systems" id="s-sistem" data-chapter="Diğer projeler" data-chapter-en="More projects" data-title="Ağ ve eşzamanlılık" data-title-en="Networking and concurrency">
@@ -1103,23 +1278,6 @@ html:not(.deck) .rail{display:none}
       </div>
     </div>
     <div class="col term-stack" id="termStack"></div>
-  </div>
-</section>
-</div>
-
-<div class="project" id="p-herobot" data-project="herobot" hidden>
-<!-- 12 · Herobot -->
-<section class="slide w-herobot" id="s-herobot" data-chapter="Diğer projeler" data-chapter-en="More projects" data-title="Herobot" data-title-en="Herobot">
-  <div class="stage split" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
-    <div class="col stack" style="--gap:20px">
-      <h2 class="wordmark long">Herobot</h2>
-      <p class="lede" data-en="An Android assistant that talks through the ChatGPT API.">ChatGPT API ile konuşan bir Android asistanı.</p>
-      <p class="body" data-en="A mobile chat app that connects to the OpenAI API with OkHttp, signs users in with Firebase Authentication and is built on an MVVM architecture. It supports Turkish and light/dark themes.">OpenAI API'ye OkHttp ile bağlanan, Firebase Authentication ile oturum açan ve MVVM mimarisiyle kurulan mobil sohbet uygulaması. Türkçe dil desteği ve açık/koyu tema seçenekleri var.</p>
-      <p class="stackline" data-en="<b>Java</b>, Android SDK, OkHttp, Firebase Auth, REST and JSON"><b>Java</b>, Android SDK, OkHttp, Firebase Auth, REST ve JSON</p>
-    </div>
-    <div class="col">
-      <div class="phones" id="phones"></div>
-    </div>
   </div>
 </section>
 </div>
@@ -1234,13 +1392,6 @@ const G = {
     {src:'assets/securechat_1.webp', t:L('Sunucu ve istemciler','Server and clients'), d:L('TCP sunucusu ve iki istemcinin terminal çıktısı.','Terminal output of the TCP server and two clients.')},
     {src:'assets/securechat_2.webp', t:L('Kullanıcı keşfi','User discovery'), d:L('UDP yayınıyla aktif kullanıcıların listelenmesi.','Listing active users via UDP broadcast.')},
     {src:'assets/securechat_3.webp', t:L('Şifreli mesajlaşma','Encrypted chat'), d:L('Anahtar değişimi sonrası şifreli sohbet.','Encrypted chat after the key exchange.')}
-  ],
-  herobot: [
-    {src:'assets/herobot_login.webp', t:L('Giriş','Sign-in'), d:L('Firebase ile e-posta ve parola girişi.','Email and password sign-in with Firebase.')},
-    {src:'assets/herobot_home.webp', t:L('Karşılama','Welcome'), d:L('Herobot karakteri ve sohbete başlama.','The Herobot character and starting a chat.')},
-    {src:'assets/herobot_chat.webp', t:L('Sohbet','Chat'), d:L('Kullanıcı mesajı ve modelin yanıtı.','A user message and the model\u2019s reply.')},
-    {src:'assets/herobot_navigation.webp', t:L('Menü','Menu'), d:L('Sohbet, ayarlar ve çıkış.','Chat, settings and sign-out.')},
-    {src:'assets/herobot_settings.webp', t:L('Ayarlar','Settings'), d:L('Türkçe dil ve açık/koyu tema.','Turkish language and light/dark theme.')}
   ],
   mirror: [
     {src:'assets/mirror_front.webp', t:L('Çalışan saat','The working clock'), d:L('LED tünel efekti ve LCD alarm ekranı.','LED tunnel effect and the LCD alarm display.')},
@@ -1393,22 +1544,10 @@ const skinDiagram = makeDiagram($('#skinDiagram'), $('#skinDetail'), {
   tall: {w:380, h:470, nw:118, nh:62, pos:{derm:[60,36], clin:[190,36], meta:[320,36], e1:[60,170], e2:[190,170], e3:[320,170], fus:[190,304], out:[190,430]}, nwOf:{fus:170, out:170}}
 }, $('#skinChips'));
 
-/* ───── Systems / Herobot / Mirror media ───── */
+/* ───── Systems / Mirror media ───── */
 function renderTerm(){
   $('#termStack').innerHTML = G.systems.map((s, i) => `<button type="button" data-lb="systems" data-lb-i="${i}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${s.src}" alt="${esc(T(s.t))}" loading="lazy"></button>`).join('');
 }
-const phones = $('#phones');
-let phoneI = 2;
-function renderPhones(){
-  phones.innerHTML = G.herobot.map((s, i) => `<button class="phone${i === phoneI ? ' front' : ''}" type="button" style="--k:${i - 2};--a:${Math.abs(i - 2)};z-index:${5 - Math.abs(i - phoneI)}" data-i="${i}" aria-label="${esc(T(s.t))} ${T(UI.screen)}"><img src="${s.src}" alt="Herobot: ${esc(T(s.t))}" loading="lazy"></button>`).join('') + `<p class="phone-caption" aria-live="polite">${esc(T(G.herobot[phoneI].t))}: ${esc(T(G.herobot[phoneI].d))}</p>`;
-}
-phones.addEventListener('click', e => {
-  const b = e.target.closest('.phone'); if (!b) return;
-  if (b.classList.contains('front') || flowMQ.matches){ lbOpen('herobot', +b.dataset.i); return; }
-  phoneI = +b.dataset.i;
-  $$('.phone', phones).forEach(p => { const k = +p.dataset.i; p.classList.toggle('front', k === phoneI); p.style.zIndex = 5 - Math.abs(k - phoneI); });
-  $('.phone-caption', phones).textContent = `${T(G.herobot[phoneI].t)}: ${T(G.herobot[phoneI].d)}`;
-});
 function renderMirror(){
   $('#mirrorGallery').innerHTML = G.mirror.map((s, i) => `<button type="button" class="${i === 0 ? 'tall' : 'sq'}" data-lb="mirror" data-lb-i="${i}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${s.src}" alt="${esc(T(s.t))}" loading="lazy"></button>`).join('');
 }
@@ -2232,8 +2371,70 @@ const plcDiagram = makeDiagram($('#plcDiagram'), $('#plcDetail'), {
   tall: {w:380, h:640, nw:156, nh:62, pos:{vsc:[86,40], lsp:[294,40], src:[86,180], front:[294,180], sem:[190,320], rt:[86,460], llvm:[294,460], wasm:[294,600]}, nwOf:{front:170, llvm:170}}
 }, $('#plcChips'));
 
+
+/* ───── HealthApp ───── */
+// Screens come in two languages: assets/healthapp_<key>_tr.webp and _en.webp (store image),
+// plus _tr_phone / _en_phone (phone only, transparent). The page picks the set that matches the site language.
+// While the list is empty, the "Screens" slide is left out of the deck.
+const hsrc = (k, phone) => `assets/healthapp_${k}_${lang === 'en' ? 'en' : 'tr'}${phone ? '_phone' : ''}.webp`;
+const HEALTH_SHOTS = [
+  {k:'today', get src(){ return hsrc(this.k); }, t:L('Günün tek bakışta','Your day at a glance'), d:L('Su, alışkanlıklar ve karakterin bir arada.','Water, habits and your character in one place.')},
+  {k:'habits', get src(){ return hsrc(this.k); }, t:L('Kalıcı alışkanlıklar edin','Build habits that stick'), d:L('İşaretle, XP kazan, serini koru.','Tick them off, earn XP, keep your streak.')},
+  {k:'badges', get src(){ return hsrc(this.k); }, t:L('Rozetlerle seviye atla','Level up with badges'), d:L('İlerledikçe açılan 36 rozet.','36 badges to unlock as you go.')},
+  {k:'garden', get src(){ return hsrc(this.k); }, t:L('Kendi bahçeni büyüt','Grow your own garden'), d:L('Su hedefini tuttukça çiçek açar, istediğin gibi süsle.','It blooms with every water goal. Decorate it your way.')},
+  {k:'league', get src(){ return hsrc(this.k); }, t:L('Arkadaşlarınla yarış','Compete with friends'), d:L('Ailen ve arkadaşlarınla haftalık lig.','A weekly league with family and friends.')},
+  {k:'activity', get src(){ return hsrc(this.k); }, t:L('Her gün biraz daha hareket','Move a little more every day'), d:L('Adımlar, antrenmanlar ve haftalık program.','Steps, workouts and a weekly plan.')},
+  {k:'food', get src(){ return hsrc(this.k); }, t:L('Öğününü saniyeler içinde kaydet','Log meals in seconds'), d:L('Fotoğrafını çek ya da yaz, kaloriyi uygulama hesaplasın.','Snap a photo or type it; the calories are estimated.')},
+  {k:'progress', get src(){ return hsrc(this.k); }, t:L('İlerlemeni gör','See your progress'), d:L('Haftalık hareket ve hedefine doğru kilo.','Weekly movement and weight towards your goal.')}
+];
+const HS = Object.fromEntries(HEALTH_SHOTS.map((s, i) => [s.k, i]));
+G.health = HEALTH_SHOTS;
+if (!HEALTH_SHOTS.length) $('#s-health-ekranlar').remove();
+
+const HEALTH = [
+  {t:L('Alışkanlıklar ve seriler','Habits and streaks'), s:L('XP, seviye, rozet','XP, levels, badges'),
+   img:['habits','badges'], big:'36', bigS:L('açılacak rozet','badges to unlock'), pts:[L('Emoji ve kendi hatırlatma saatinle alışkanlık kur ya da bırak.','Build or quit a habit with an emoji and your own reminder time.'), L('İşaretlemeler XP ve seviye kazandırır, çizimli rozetler açar.','Check-offs earn XP and levels and unlock illustrated badges.'), L('Seri dondurma, kötü bir günde serini korur.','A streak freeze protects your streak on a bad day.')]},
+  {t:L('Karakter bahçesi','Character garden'), s:L('sudan büyüyen bitki','a plant that grows on water'),
+   img:['garden'], pts:[L('Su hedefini tutturduğun günlerde bitki büyür.','The plant grows on days you hit your water goal.'), L('Seriler sürüklenip yerleştirilebilen süsleri açar.','Streaks unlock decorations you can drag into place.'), L('Park, plaj, dağ ve şehir gibi arka planlar arasından seçebilirsin.','Choose a backdrop such as a park, beach, mountains or city.')]},
+  {t:L('Su, adım, antrenman','Water, steps, workouts'), s:L('19 spor, GPS','19 sports, GPS'), img:['activity'], big:'19', bigS:L('spor dalı; yürüyüş, koşu ve bisiklette GPS','sports, with GPS for walks, runs and rides'),
+   pts:[L('Tek dokunuşla su kaydı ve hatırlatmalar.','One-tap water logging with reminders.'), L('Günlük hedefli adım sayacı.','A step counter with a daily goal.'), L('Ev ve salon antrenmanları, haftalık plan.','Home and gym workouts with a weekly plan.')]},
+  {t:L('Öğün ve kilo','Food and weight'), s:L('fotoğraftan kalori','calories from a photo'),
+   img:['food','progress'], pts:[L('Öğünü fotoğrafla ya da yazarak kaydet; kalori, protein, karbonhidrat ve yağ tahmin edilir.','Log a meal by photo or text; calories, protein, carbs and fat are estimated.'), L('Hedef grafiğiyle kilo takibi.','Weight tracking with a goal chart.')]},
+  {t:L('Aile ve arkadaşlar','Family and friends'), s:L('lig ve meydan okumalar','league and challenges'),
+   img:['league'], pts:[L('Aile ve gruplarda her üye neyi paylaşacağını kendi seçer.','In families and groups, each member chooses what to share.'), L('Haftalık arkadaş ligi ve meydan okumalar.','A weekly friends league and challenges.'), L('Serbest sohbet yok; sosyal kısım hedeflere odaklı.','No free chat; the social side stays focused on goals.')]},
+  {t:L('Gizlilik','Privacy'), s:L('reklamsız, takipsiz','no ads, no tracking'), big:'0', bigS:L('reklam, takipçi ya da veri satışı','ads, trackers or data sales'),
+   pts:[L('Reklam yok, takip yok, veri satışı yok.','No ads, no tracking, no data sales.'), L('Verini uygulamanın içinden indirip silebilirsin.','You can download or delete your data inside the app.'), L('Bir sağlıklı yaşam uygulaması; tıbbi cihaz değildir, teşhis ya da tedavi için kullanılmaz.','A wellness app, not a medical device, and not for diagnosis or treatment.')]}
+];
+// Store badges: try each listed file; mark the wrapper when one loads so CSS swaps out the text fallback.
+$$('img.store-badge[data-srcs]').forEach(img => {
+  const list = img.dataset.srcs.split(' '), wrap = img.closest('[data-badge]'); let k = 0;
+  img.onload = () => wrap && wrap.classList.add('has-badge');
+  img.onerror = () => { if (k < list.length) img.src = list[k++]; };
+  img.src = list[k++];
+});
+const hst = $('#healthSteps');
+let healthI = 0;
+function renderHealth(){
+  $$('img[data-hk]').forEach(im => { im.src = hsrc(im.dataset.hk, true); });
+  hst.innerHTML = HEALTH.map((h, i) => `<li><button type="button" aria-pressed="${i === healthI}" data-i="${i}"><span class="sn">${pad(i + 1)}</span><span class="st">${esc(T(h.t))}</span><span class="sd">${esc(T(h.s))}</span></button></li>`).join('');
+  healthSel(healthI);
+  const sh = $('#healthShots');
+  if (sh) sh.innerHTML = HEALTH_SHOTS.map((s, i) => `<button type="button" data-lb="health" data-lb-i="${i}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${s.src}" alt="HealthApp: ${esc(T(s.t))}" loading="lazy"><figcaption>${esc(T(s.t))}</figcaption></button>`).join('');
+}
+function healthSel(i){
+  healthI = i;
+  $$('button', hst).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  const h = HEALTH[i];
+  const figs = (h.img || []).map(k => { const s = HEALTH_SHOTS[HS[k]]; return `<button type="button" data-lb="health" data-lb-i="${HS[k]}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${hsrc(k, true)}" alt="HealthApp: ${esc(T(s.t))}"></button>`; }).join('');
+  $('#healthPanel').innerHTML = `<div class="hp-text"><p class="k">${lang === 'en' ? 'Area' : 'Alan'} ${i + 1} / ${HEALTH.length}</p><h3>${esc(T(h.t))}</h3><ul>${h.pts.map(p => `<li>${esc(T(p))}</li>`).join('')}</ul>${h.big ? `<div class="big"><b>${esc(h.big)}</b><span>${esc(T(h.bigS))}</span></div>` : ''}</div>${figs ? `<div class="hp-figs${h.img.length > 1 ? ' two' : ''}">${figs}</div>` : ''}`;
+}
+hst.addEventListener('click', e => { const b = e.target.closest('button'); if (b) healthSel(+b.dataset.i); });
+
 /* ───── Projects (add new projects here) ───── */
 const PROJECTS = [
+  {id:'healthapp', world:'w-health', title:'HealthApp', cat:L('Mobil uygulama, Google Play\'de yayında','Mobile app, live on Google Play'),
+   sum:L('Alışkanlık, su, adım ve antrenman takibi; aile ve arkadaşlarla birlikte hedefler. App Store sürümü hazırlanıyor.','Habits, water, steps and workouts, with goals shared with family and friends. The App Store version is in progress.'),
+   preview:{type:'img', src:L('assets/healthapp_preview_tr.webp','assets/healthapp_preview_en.webp'), pos:'center'}},
   {id:'recall', world:'w-recall', title:'Recall', cat:L('Yerel yapay zekâ, RAG','Local AI, RAG'),
    sum:L('Belgelerine soru sor, kaynağıyla birlikte cevap al; hepsi kendi bilgisayarında.','Ask your documents a question and get an answer with its sources, all on your own machine.'),
    preview:{type:'img', src:'assets/recall_home.webp'}},
@@ -2249,9 +2450,6 @@ const PROJECTS = [
   {id:'securechat', world:'w-systems', title:'SecureChat', cat:L('Ağ programlama, güvenlik','Networking, security'),
    sum:L('TCP ve UDP üzerinde uçtan uca şifreli sohbet; yanında Reader-Writer.','End-to-end encrypted chat over TCP and UDP, plus Reader-Writer.'),
    preview:{type:'img', src:'assets/securechat_2.webp'}},
-  {id:'herobot', world:'w-herobot', title:'Herobot', cat:L('Android, yapay zekâ entegrasyonu','Android, AI integration'),
-   sum:L('ChatGPT API ile konuşan Android asistanı.','An Android assistant that talks through the ChatGPT API.'),
-   preview:{type:'phones', srcs:['assets/herobot_home.webp','assets/herobot_chat.webp','assets/herobot_settings.webp']}},
   {id:'mirror', world:'w-mirror', title:'Infinity Mirror Clock', cat:L('Gömülü sistemler','Embedded systems'),
    sum:L('Arduino tabanlı, sıcaklığa ve sese tepki veren akıllı LED saat.','An Arduino smart LED clock that reacts to temperature and sound.'),
    preview:{type:'img', src:'assets/mirror_front.webp', pos:'center 58%'}}
@@ -2259,7 +2457,7 @@ const PROJECTS = [
 PROJECTS.forEach(p => { p.el = document.getElementById('p-' + p.id); p.slides = $$('.slide', p.el); });
 const UI2 = {
   slides: n => lang === 'en' ? `${n} slide${n > 1 ? 's' : ''}` : `${n} slayt`,
-  count: n => matchMedia('(hover:none)').matches ? (lang === 'en' ? `${n} projects. Tap one to open it.` : `${n} proje. Açmak için birine dokun.`) : (lang === 'en' ? `${n} projects. Hover to pause, click to open.` : `${n} proje. Üzerine gelince durur, tıklayınca açılır.`),
+  count: n => matchMedia('(hover:none)').matches ? (lang === 'en' ? `${n} projects. Swipe to browse, tap one to open it.` : `${n} proje. Kaydırarak gez, açmak için birine dokun.`) : (lang === 'en' ? `${n} projects. Drag to browse, click to open.` : `${n} proje. Sürükleyerek gez, tıklayınca açılır.`),
   open: {tr:'Sunumu aç', en:'Open'},
   pause: {tr:'Durdur', en:'Pause'},
   play: {tr:'Oynat', en:'Play'},
@@ -2273,7 +2471,7 @@ const SKIN_SVG = `<svg viewBox="0 0 320 170" aria-hidden="true" fill="none"><g s
 const PLC_SVG = `<svg viewBox="0 0 320 200" aria-hidden="true"><rect x="14" y="14" width="196" height="172" rx="8" fill="#1E2A31"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.6" fill="#D3DDE1" style="white-space:pre"><text x="26" y="38"><tspan fill="#8DB4FF">PROGRAM</tspan> Conveyor</text><text x="26" y="54" fill="#8DB4FF">VAR</text><text x="26" y="70">&#160;&#160;Start <tspan fill="#8DB4FF">AT</tspan> <tspan fill="#F0C04C">%I0.0</tspan> : <tspan fill="#79D0BF">BOOL</tspan>;</text><text x="26" y="86">&#160;&#160;Motor <tspan fill="#8DB4FF">AT</tspan> <tspan fill="#F0C04C">%Q0.0</tspan> : <tspan fill="#79D0BF">BOOL</tspan>;</text><text x="26" y="102">&#160;&#160;Delay : <tspan fill="#79D0BF">TON</tspan>;</text><text x="26" y="118" fill="#8DB4FF">END_VAR</text><text x="26" y="140">Delay(IN := Start,</text><text x="26" y="156">&#160;&#160;PT := <tspan fill="#E3A1F2">T#100ms</tspan>);</text><text x="26" y="172">Motor := Delay.Q;</text></g><rect x="222" y="14" width="84" height="172" rx="8" fill="var(--bg)" stroke="var(--line)"/><g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="8" fill="var(--muted)"><text x="264" y="40" text-anchor="middle">%I0.0</text><text x="264" y="96" text-anchor="middle">%I0.1</text><text x="264" y="152" text-anchor="middle">%Q0.0</text></g><circle cx="264" cy="62" r="13" fill="#3A4449"/><circle cx="264" cy="62" r="9.5" fill="#1E8E4E"/><circle cx="264" cy="118" r="13" fill="#3A4449"/><circle cx="264" cy="118" r="9.5" fill="#B8312A"/><circle cx="264" cy="172" r="15" fill="#36C474" opacity=".28"/><circle cx="264" cy="172" r="10" fill="#3A4449"/><circle cx="264" cy="172" r="7.5" fill="#43D17E"/><circle cx="262" cy="170" r="2.2" fill="#fff" opacity=".8"/></svg>`;
 function previewHTML(p){
   const v = p.preview;
-  if (v.type === 'img') return `<div class="pv"><img src="${v.src}" alt="" loading="lazy" style="object-position:${v.pos || 'top left'}"></div>`;
+  if (v.type === 'img') return `<div class="pv"><img src="${T(v.src)}" alt="" loading="lazy" style="object-position:${v.pos || 'top left'}"></div>`;
   if (v.type === 'phones') return `<div class="pv phones3">${v.srcs.map(s => `<img src="${s}" alt="" loading="lazy">`).join('')}</div>`;
   if (v.type === 'skin') return `<div class="pv skinpv">${SKIN_SVG}</div>`;
   if (v.type === 'plc') return `<div class="pv plcpv">${PLC_SVG}</div>`;
@@ -2281,13 +2479,84 @@ function previewHTML(p){
 }
 function renderHome(){
   const card = (p, dup) => `<button class="pcard ${p.world}" type="button" data-open="${p.id}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''} aria-label="${esc(p.title)}: ${esc(T(UI2.open))}">${previewHTML(p)}<span class="pc-meta"><span class="pc-title">${esc(p.title)}</span><span class="pc-count">${UI2.slides(p.slides.length)}</span></span><span class="pc-cat">${esc(T(p.cat))}</span></button>`;
-  $('#mqTrack').innerHTML = PROJECTS.map(p => card(p, false)).join('') + PROJECTS.map(p => card(p, true)).join('');
-  $('#mqTrack').style.setProperty('--dur', `${PROJECTS.length * 12}s`);
+  $('#mqTrack').innerHTML = PROJECTS.map(p => card(p, true)).join('') + PROJECTS.map(p => card(p, false)).join('') + PROJECTS.map(p => card(p, true)).join('');
+  requestAnimationFrame(mqMeasure);
   $('#projCount').textContent = UI2.count(PROJECTS.length);
   $('#plist').innerHTML = PROJECTS.map(p => `<li><button class="prow" type="button" data-open="${p.id}"><span class="sw" style="--sw:${worldVar(p.world, '--accent')}"></span><span class="pt">${esc(p.title)}</span><span class="pc">${esc(T(p.cat))}</span><span class="ps">${esc(T(p.sum))}</span><span class="go"><span>${UI2.slides(p.slides.length)}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l5 5-5 5"/></svg></span></button></li>`).join('');
   mqLabel();
 }
-const mq = $('#marquee');
+/* Project strip: drifts on its own while idle; drag with the mouse, swipe, or scroll sideways to move it fast.
+   Hovering no longer stops it. Any touch, drag, sideways wheel, arrow button or focus pauses the drift for a moment. */
+const mq = $('#marquee'), mqTrack = $('#mqTrack');
+const MQ = {speed: 38, idle: 2600, until: 0, x: 0, setW: 0, vel: 0, drag: null, suppress: false, last: 0, anim: null};
+const mqReduced = () => reduced;
+function mqMeasure(){
+  const kids = mqTrack.children, n = kids.length / 3;
+  if (!n) return;
+  const frac = MQ.setW ? (MQ.x % MQ.setW) / MQ.setW : 0;
+  MQ.setW = kids[n].offsetLeft - kids[0].offsetLeft;
+  MQ.x = MQ.setW + frac * MQ.setW; mq.scrollLeft = MQ.x;
+}
+function mqWrap(){
+  if (!MQ.setW) return;
+  const x = mq.scrollLeft, dd = x >= MQ.setW * 2 ? -MQ.setW : x < MQ.setW ? MQ.setW : 0;
+  if (!dd) return;
+  if (MQ.anim){ MQ.anim.from += dd; MQ.anim.to += dd; }
+  MQ.x += dd; mq.scrollLeft = x + dd;
+}
+// MQ.x keeps the sub-pixel position for the slow drift, because browsers may round scrollLeft.
+const mqTouch = (ms = MQ.idle) => { MQ.until = performance.now() + ms; };
+function mqLoop(now){
+  const dt = Math.min(64, now - (MQ.last || now)); MQ.last = now;
+  if (!$('#home').hidden && MQ.setW && !document.hidden){
+    if (MQ.drag){ /* pointer handlers move it */ }
+    else if (MQ.anim){ const a = MQ.anim, p = Math.min(1, (now - a.t0) / a.dur), e = 1 - Math.pow(1 - p, 3); mq.scrollLeft = a.from + (a.to - a.from) * e; if (p >= 1) MQ.anim = null; mqTouch(); mqWrap(); MQ.x = mq.scrollLeft; }
+    else if (Math.abs(MQ.vel) > .02){ mq.scrollLeft -= MQ.vel * dt; MQ.vel *= Math.pow(.94, dt / 16); mqTouch(); mqWrap(); MQ.x = mq.scrollLeft; }
+    else if (now < MQ.until || mq.classList.contains('paused') || mqReduced()){ MQ.vel = 0; mqWrap(); MQ.x = mq.scrollLeft; }
+    else { if (Math.abs(mq.scrollLeft - MQ.x) > 2) MQ.x = mq.scrollLeft; MQ.x += MQ.speed * dt / 1000; mq.scrollLeft = MQ.x; mqWrap(); }
+  }
+  requestAnimationFrame(mqLoop);
+}
+// Mouse drag (touch and trackpads use native scrolling)
+mq.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  MQ.drag = {x0: e.clientX, lastX: e.clientX, lastT: performance.now(), moved: false}; MQ.vel = 0; MQ.anim = null; mqTouch();
+});
+addEventListener('pointermove', e => {
+  const d = MQ.drag; if (!d) return;
+  if (!d.moved && Math.abs(e.clientX - d.x0) > 5){ d.moved = true; mq.classList.add('dragging'); }
+  if (!d.moved) return;
+  const now = performance.now(), dx = e.clientX - d.lastX, dt = Math.max(1, now - d.lastT);
+  mq.scrollLeft -= dx; mqWrap(); MQ.x = mq.scrollLeft;
+  MQ.vel = .8 * (dx / dt) + .2 * MQ.vel;
+  d.lastX = e.clientX; d.lastT = now; mqTouch();
+});
+function mqEnd(){
+  const d = MQ.drag; if (!d) return;
+  MQ.drag = null; mq.classList.remove('dragging');
+  if (d.moved){ MQ.suppress = true; setTimeout(() => { MQ.suppress = false; }, 0); if (performance.now() - d.lastT > 80) MQ.vel = 0; } else MQ.vel = 0;
+  mqTouch();
+}
+addEventListener('pointerup', mqEnd); addEventListener('pointercancel', mqEnd);
+mq.addEventListener('click', e => { if (MQ.suppress){ e.preventDefault(); e.stopPropagation(); MQ.suppress = false; } }, true);
+mq.addEventListener('dragstart', e => e.preventDefault());
+mq.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)){ MQ.vel = 0; mqTouch(); } }, {passive: true});
+mq.addEventListener('touchstart', () => { MQ.vel = 0; mqTouch(); }, {passive: true});
+mq.addEventListener('touchmove', () => mqTouch(), {passive: true});
+mq.addEventListener('focusin', () => mqTouch(5000));
+function mqStep(dir){
+  const c = mqTrack.children[0]; if (!c) return;
+  const w = c.getBoundingClientRect().width + 18;
+  MQ.vel = 0; mqTouch(3200);
+  const from = mq.scrollLeft;
+  if (reduced){ mq.scrollLeft = from + dir * w; mqWrap(); MQ.x = mq.scrollLeft; return; }
+  const base = MQ.anim ? MQ.anim.to : from;
+  MQ.anim = {from, to: base + dir * w, t0: performance.now(), dur: 420};
+}
+$('#mqPrev').onclick = () => mqStep(-1);
+$('#mqNext').onclick = () => mqStep(1);
+addEventListener('resize', () => { clearTimeout(MQ.rt); MQ.rt = setTimeout(mqMeasure, 150); });
+requestAnimationFrame(mqLoop);
 function mqLabel(){ const paused = mq.classList.contains('paused'); $('#mqLabel').textContent = T(paused ? UI2.play : UI2.pause); $('#mqToggle').setAttribute('aria-pressed', paused); $('#mqIcon').innerHTML = paused ? '<path d="M4 2.5v11l9-5.5z"/>' : '<rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/>'; }
 $('#mqToggle').onclick = () => { mq.classList.toggle('paused'); mqLabel(); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b){ homeY = scrollY; location.hash = '#p/' + b.dataset.open; } });
@@ -2400,7 +2669,7 @@ fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : docu
 // Language switch
 function renderAll(){
   applyStatic();
-  renderShots(); renderPipe(); renderSteps(); renderTerm(); renderPhones(); renderMirror();
+  renderShots(); renderPipe(); renderSteps(); renderTerm(); renderMirror(); renderHealth();
   hotelDiagram.refresh(); skinDiagram.refresh(); plcDiagram.refresh(); PLC.render();
   renderHome();
   PROJECTS.forEach(p => p.slides.forEach((s, i) => { s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${p.title}, ${i + 1} / ${p.slides.length}: ${titleOf(s)}`); }));

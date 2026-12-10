@@ -7,7 +7,7 @@ Statik HTML/CSS/JS; derleme gerekmez. `index.html` dosyasını açman yeterli.
 2. Settings → Pages → Branch: `main`, klasör: `/ (root)`.
 
 ## Yapı
-- **Ana sayfa:** portfolyo girişi, yavaşça kayan proje önizlemeleri, tüm projeler listesi, hakkımda, deneyim, ödüller ve sertifikalar, yetkinlikler, iletişim.
+- **Ana sayfa:** portfolyo girişi, kendiliğinden kayan ve fareyle sürüklenebilen proje önizlemeleri, tüm projeler listesi, hakkımda, deneyim, ödüller ve sertifikalar, yetkinlikler, iletişim.
 - **Proje sunumları:** her proje tıklanınca kendi kısa sunumuyla açılır. Son slaytta "Sonraki proje" düğmesi çıkar.
 
 ## Gezinme
@@ -40,7 +40,20 @@ Statik HTML/CSS/JS; derleme gerekmez. `index.html` dosyasını açman yeterli.
 - Galeri verileri `index.html` içindeki `const G = {...}` nesnesinde.
 - Recall hattı `PIPE`, sistem şemaları `renderDiagram(...)` çağrılarında.
 - Yeni slayt: `<section class="slide w-..." data-chapter="..." data-title="...">` ekle; sayaç, çubuk ve genel bakış otomatik güncellenir.
-- Renk dünyaları: w-paper, w-recall, w-hotel, w-skin, w-systems, w-herobot, w-mirror.
+- Renk dünyaları: w-paper, w-recall, w-hotel, w-skin, w-systems, w-mirror, w-health.
 
 ## Gizlilik
 Recall profil ve bilgi tabanı ekranları bulanıklaştırılmış sürümlerdir. Telefon numarası bilinçli olarak eklenmedi.
+
+## Proje şeridi (ana sayfa)
+- Kimse dokunmazken yavaşça kendiliğinden kayar. Üzerine gelmek durdurmaz.
+- Fareyle sürüklenir (bırakınca hızına göre bir süre kaymaya devam eder), dokunmatikte parmakla, trackpad'de yana kaydırmayla gezilir; ← → düğmeleri birer proje ilerletir.
+- Kullanıcı etkileşiminden yaklaşık 2,6 saniye sonra kendiliğinden kaymaya geri döner. Durdur/Oynat düğmesi otomatik kaymayı tamamen kapatır.
+- Hız: `MQ.speed` (piksel/saniye), bekleme süresi: `MQ.idle` (milisaniye).
+
+## HealthApp
+- Yayın durumu panosu açılış slaytında (`.release`). App Store yayına girince `.lane.wip` bloğunu `.lane.live` yapıp metni "Yayında" olarak değiştir.
+- Ekran görüntüleri iki dilde: `assets/healthapp_<ekran>_tr.webp` / `_en.webp` (mağaza görseli) ve `_tr_phone.webp` / `_en_phone.webp` (yalnızca telefon, şeffaf arka plan). Site hangi dildeyse o set gösterilir; liste `HEALTH_SHOTS` içinde.
+- Ana sayfa kartının önizlemesi: `assets/healthapp_preview_tr.webp` ve `_en.webp`.
+- Resmî store rozetleri: `assets/badge-google-play.svg` (ya da `.png`) ve `assets/badge-app-store.svg` (ya da `.png`) eklendiği anda yayın panosunda ve "Google Play'de aç" düğmesinin yerinde görünür; dosya yokken yazılı hâl kalır.
+- Özellik alanları `HEALTH` listesinde.
