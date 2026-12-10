@@ -44,17 +44,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Color worlds */
 .w-paper  {--bg:#EEEEF3;--ink:#1D1B34;--muted:#5E5B7A;--accent:#4A3AD6;--accent-text:#4A3AD6;--line:rgba(29,27,52,.14);--surface:#FFFFFF;--on-accent:#fff}
 .w-recall {--bg:#1F1C4D;--ink:#EFEDFF;--muted:#B0ABDD;--accent:#A99BFF;--accent-text:#BDB2FF;--line:rgba(239,237,255,.16);--surface:#2A2663;--on-accent:#17143A}
-.w-hotel  {--bg:#D9EAEF;--ink:#0D3343;--muted:#46697A;--accent:#0A7A9C;--accent-text:#08627E;--line:rgba(13,51,67,.16);--surface:#F4FAFC;--on-accent:#fff}
+.w-hotel  {--bg:#DDEBE9;--ink:#0B3237;--muted:#46686B;--accent:#0C5B66;--accent-text:#0A4F59;--line:rgba(11,50,55,.16);--surface:#F6FAF9;--on-accent:#fff}
 .w-skin   {--bg:#F2E5E3;--ink:#3B1C24;--muted:#7A5760;--accent:#B02E4E;--accent-text:#9C2442;--line:rgba(59,28,36,.15);--surface:#FBF5F4;--on-accent:#fff}
 .w-systems{--bg:#0F2A2C;--ink:#E2F2EC;--muted:#93B8AF;--accent:#8FE3C0;--accent-text:#9FEACB;--line:rgba(226,242,236,.15);--surface:#163A3D;--on-accent:#0B2022}
 .w-mirror {--bg:#0B1535;--ink:#E5EDFF;--muted:#93A2CB;--accent:#6FB4FF;--accent-text:#8CC3FF;--line:rgba(229,237,255,.15);--surface:#13204A;--on-accent:#081230}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .w-paper  {--bg:#16152B;--ink:#ECEBF7;--muted:#A5A2C2;--accent:#A89CFF;--accent-text:#B8AEFF;--line:rgba(236,235,247,.14);--surface:#211F3C;--on-accent:#16152B}
-  :root:not([data-theme="light"]) .w-hotel  {--bg:#0C2A36;--ink:#DCEFF5;--muted:#8DB2C0;--accent:#4FC3E3;--accent-text:#6FD0EA;--line:rgba(220,239,245,.15);--surface:#123745;--on-accent:#06202A}
+  :root:not([data-theme="light"]) .w-hotel  {--bg:#0B2629;--ink:#E2F0EE;--muted:#93B4B0;--accent:#E0A23A;--accent-text:#EBB65C;--line:rgba(226,240,238,.15);--surface:#12363A;--on-accent:#1E1404}
   :root:not([data-theme="light"]) .w-skin   {--bg:#2A1519;--ink:#F6E6E8;--muted:#C49EA6;--accent:#F07A95;--accent-text:#F59AAE;--line:rgba(246,230,232,.15);--surface:#3A1E24;--on-accent:#2A1519}
 }
 :root[data-theme="dark"] .w-paper  {--bg:#16152B;--ink:#ECEBF7;--muted:#A5A2C2;--accent:#A89CFF;--accent-text:#B8AEFF;--line:rgba(236,235,247,.14);--surface:#211F3C;--on-accent:#16152B}
-:root[data-theme="dark"] .w-hotel  {--bg:#0C2A36;--ink:#DCEFF5;--muted:#8DB2C0;--accent:#4FC3E3;--accent-text:#6FD0EA;--line:rgba(220,239,245,.15);--surface:#123745;--on-accent:#06202A}
+:root[data-theme="dark"] .w-hotel  {--bg:#0B2629;--ink:#E2F0EE;--muted:#93B4B0;--accent:#E0A23A;--accent-text:#EBB65C;--line:rgba(226,240,238,.15);--surface:#12363A;--on-accent:#1E1404}
 :root[data-theme="dark"] .w-skin   {--bg:#2A1519;--ink:#F6E6E8;--muted:#C49EA6;--accent:#F07A95;--accent-text:#F59AAE;--line:rgba(246,230,232,.15);--surface:#3A1E24;--on-accent:#2A1519}
 
 /* ───────── Chrome ───────── */
@@ -991,16 +991,16 @@ html:not(.deck) .rail{display:none}
 
 <div class="project" id="p-hotel" data-project="hotel" hidden>
 <!-- 6 · Hotel opener -->
-<section class="slide w-hotel" id="s-hotel" data-chapter="HotelBooking" data-chapter-en="HotelBooking" data-title="HotelBooking" data-title-en="HotelBooking">
+<section class="slide w-hotel" id="s-hotel" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Kervan" data-title-en="Kervan">
   <div class="stage split">
     <div class="col stack" style="--gap:20px">
-      <h2 class="wordmark long">Hotel<br>Booking</h2>
-      <p class="lede" data-en="A test automation project that checks a booking flow at every layer, from the API to the browser.">Bir rezervasyon akışını API'den tarayıcıya kadar her katmanda test eden otomasyon projesi.</p>
-      <p class="body opt" data-en="A React front end, a REST API served with JSON Server, API tests with Postman and Newman, and user-flow tests with Selenium WebDriver. Positive, negative and edge cases run against the live deployment.">React arayüz, JSON Server ile sunulan REST API, Postman ve Newman ile API testleri, Selenium WebDriver ile kullanıcı akışı testleri. Pozitif, negatif ve sınır durumları canlı dağıtım üzerinde çalışıyor.</p>
+      <h2 class="wordmark long">Kervan</h2>
+      <p class="lede" data-en="A hotel booking app built on 35 real hotels in six Turkish cities, and the automation that tests it at every layer, from the API to the browser.">Türkiye'nin altı şehrindeki 35 gerçek otelle kurulmuş bir rezervasyon uygulaması ve onu API'den tarayıcıya kadar her katmanda test eden otomasyon.</p>
+      <p class="body opt" data-en="A React front end and a REST API on JSON Server, tested by a Postman collection run with Newman, API contract tests, 24 end-to-end Selenium scenarios and an axe-core accessibility audit. Search, filters, sorting, room capacity, the price breakdown and cancelling a booking are all covered. Hotel names are real; prices and ratings are demo data.">React arayüz ve JSON Server üzerinde REST API; Newman ile koşan Postman koleksiyonu, API sözleşme testleri, Selenium ile 24 uçtan uca senaryo ve axe-core erişilebilirlik denetimiyle test ediliyor. Arama, filtreler, sıralama, oda kapasitesi, fiyat dökümü ve rezervasyon iptali kapsamda. Otel adları gerçek, fiyat ve puanlar demo verisi.</p>
       <div class="metrics three">
-        <div class="metric"><b>70/70</b><span data-en="Postman assertions passed">Postman assertion geçti</span></div>
-        <div class="metric"><b>UI + API</b><span data-en="end to end on two layers">iki katmanda uçtan uca</span></div>
-        <div class="metric"><b>CI</b><span data-en="GitHub Actions on every change">GitHub Actions ile her değişiklikte</span></div>
+        <div class="metric"><b>24/24</b><span data-en="Selenium end-to-end scenarios">Selenium uçtan uca senaryo</span></div>
+        <div class="metric"><b>86/86</b><span data-en="Postman assertions, 20 requests">Postman assertion, 20 istek</span></div>
+        <div class="metric"><b>4</b><span data-en="defects the tests caught and closed">testlerin yakalayıp kapattığı hata</span></div>
       </div>
       <div class="links">
         <a class="btn solid" href="https://github.com/esinbegumkaya/HotelBooking-TestAutomation" target="_blank" rel="noopener"><span data-en="View the code">Kodu incele</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
@@ -1009,34 +1009,34 @@ html:not(.deck) .rail{display:none}
       </div>
     </div>
     <div class="col">
-      <figure class="frame bleed-right"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">hotel-booking-demo-ui.onrender.com</span></div><img src="assets/hotel_results.webp" alt="HotelBooking arama sonuçları: uygun oteller listesi" data-en-alt="HotelBooking search results listing available hotels" loading="lazy" class="zoomable" data-lb="hotel" data-lb-i="2"></figure>
+      <figure class="frame bleed-right"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">hotel-booking-demo-ui.onrender.com</span></div><img src="assets/kervan_home.webp" alt="Kervan ana sayfası: İstanbul fotoğraflı giriş ve destinasyon kartları" data-en-alt="Kervan home page: an Istanbul hero with destination cards" loading="lazy" class="zoomable" data-lb="hotel" data-lb-i="0"></figure>
     </div>
   </div>
 </section>
 
 <!-- 7 · Hotel map -->
-<section class="slide w-hotel" id="s-hotel-mimari" data-chapter="HotelBooking" data-chapter-en="HotelBooking" data-title="Sistem haritası" data-title-en="System map">
+<section class="slide w-hotel" id="s-hotel-mimari" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Sistem haritası" data-title-en="System map">
   <div class="stage center">
     <div class="split even" style="height:auto;align-items:end">
       <h2 class="title" data-en="The app and its tests on one map.">Uygulama ve testleri aynı haritada.</h2>
-      <p class="body" data-en="Tests enter the app through two doors: Postman goes straight to the API, Selenium goes through the browser to the UI. GitHub Actions runs both on every change. Pick a component.">Testler uygulamanın iki kapısından giriyor: Postman doğrudan API'ye, Selenium tarayıcı üzerinden arayüze. GitHub Actions ikisini de her değişiklikte çalıştırıyor. Bir bileşen seç.</p>
+      <p class="body" data-en="Tests enter through two doors: Postman and the contract tests go straight to the API, Selenium goes through a real browser to the UI. GitHub Actions resets the data and runs every layer on each change. Pick a component.">Testler iki kapıdan giriyor: Postman ve sözleşme testleri doğrudan API'ye, Selenium gerçek bir tarayıcı üzerinden arayüze. GitHub Actions her değişiklikte veriyi sıfırlayıp tüm katmanları koşuyor. Bir bileşen seç.</p>
     </div>
     <div class="diagram-wrap">
-      <div class="diagram" id="hotelDiagram" role="group" aria-label="HotelBooking sistem haritası" data-en-aria-label="HotelBooking system map"></div>
+      <div class="diagram" id="hotelDiagram" role="group" aria-label="Kervan sistem haritası" data-en-aria-label="Kervan system map"></div>
       <div class="ddetail" aria-live="polite" id="hotelDetail"></div>
     </div>
   </div>
 </section>
 
 <!-- 8 · Hotel flow -->
-<section class="slide w-hotel" id="s-hotel-akis" data-chapter="HotelBooking" data-chapter-en="HotelBooking" data-title="Akış, ekran ekran" data-title-en="Screen by screen">
+<section class="slide w-hotel" id="s-hotel-akis" data-chapter="Kervan" data-chapter-en="Kervan" data-title="Akış, ekran ekran" data-title-en="Screen by screen">
   <div class="stage split" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)">
     <div class="col stack" style="--gap:20px">
       <h2 class="title" data-en="The flow, screen by screen.">Akış, ekran ekran.</h2>
       <ol class="steps" id="hotelSteps" aria-label="Rezervasyon akışı adımları" data-en-aria-label="Booking flow steps"></ol>
     </div>
     <div class="col viewer">
-      <figure class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url" id="hotelUrl">hotel-booking-demo-ui.onrender.com</span></div><img id="hotelView" src="assets/hotel_home.webp" alt="" loading="lazy" class="zoomable"></figure>
+      <figure class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url" id="hotelUrl">hotel-booking-demo-ui.onrender.com</span></div><img id="hotelView" src="assets/kervan_home.webp" alt="" loading="lazy" class="zoomable"></figure>
     </div>
   </div>
 </section>
@@ -1381,12 +1381,13 @@ const G = {
     {src:'assets/recall_settings.webp', t:L('Ayarlar','Settings'), d:L('Model ve çalışma zamanı yapılandırması.','Model and runtime configuration.')}
   ],
   hotel: [
-    {src:'assets/hotel_home.webp', t:L('Açılış','Landing'), d:L('Canlı arayüzün başlangıç ekranı.','The start screen of the live app.'), url:'hotel-booking-demo-ui.onrender.com'},
-    {src:'assets/hotel_search.webp', t:L('Otel arama','Hotel search'), d:L('Şehir, giriş ve çıkış tarihleriyle arama.','Search by city, check-in and check-out dates.'), url:'hotel-booking-demo-ui.onrender.com/search'},
-    {src:'assets/hotel_results.webp', t:L('Uygun oteller','Available hotels'), d:L('Arama sonuçları ve otel seçimi.','Search results and choosing a hotel.'), url:'hotel-booking-demo-ui.onrender.com/results'},
-    {src:'assets/hotel_form.webp', t:L('Rezervasyon formu','Booking form'), d:L('Misafir bilgileri ve doğrulama.','Guest details and validation.'), url:'hotel-booking-demo-ui.onrender.com/book'},
-    {src:'assets/hotel_confirmation.webp', t:L('Onay','Confirmation'), d:L('Başarılı rezervasyon ve rezervasyon numarası.','Successful booking with its booking ID.'), url:'hotel-booking-demo-ui.onrender.com/confirmation'},
-    {src:'assets/hotel_postman.webp', t:L('Postman sonuçları','Postman results'), d:L('70 assertion, 0 hata ile koşan koleksiyon.','The collection run: 70 assertions, 0 errors.'), url:'Postman, collection runner'}
+    {src:'assets/kervan_home.webp', t:L('Destinasyonlar','Destinations'), d:L('Altı şehir ve en yüksek puanlı oteller; kart şehri aramaya taşır.','Six cities and the top-rated hotels; a card carries its city into the search.'), url:'hotel-booking-demo-ui.onrender.com'},
+    {src:'assets/kervan_search.webp', t:L('Arama','Search'), d:L('Şehir, tarih ve kişi sayısı; geçmiş tarih ve 30 geceyi aşan konaklama reddedilir.','City, dates and party size; past dates and stays over 30 nights are rejected.'), url:'hotel-booking-demo-ui.onrender.com/#/search'},
+    {src:'assets/kervan_results.webp', t:L('Sonuçlar ve filtreler','Results and filters'), d:L('Fiyat, yıldız, puan, olanak ve ücretsiz iptal filtreleri; fiyata ve puana göre sıralama.','Price, star, rating, amenity and free-cancellation filters; sort by price or rating.'), url:'hotel-booking-demo-ui.onrender.com/#/results'},
+    {src:'assets/kervan_booking.webp', t:L('Oda ve misafir','Room and guest'), d:L('Kapasitesi yetmeyen odalar kapanır, fiyat dökümü gece sayısıyla hesaplanır.','Rooms too small for the party are disabled; the price breakdown follows the number of nights.'), url:'hotel-booking-demo-ui.onrender.com/#/booking'},
+    {src:'assets/kervan_confirmation.webp', t:L('Onay','Confirmation'), d:L('Rezervasyon numarası ve konaklama özeti.','The reservation ID and a summary of the stay.'), url:'hotel-booking-demo-ui.onrender.com/#/confirmation'},
+    {src:'assets/kervan_manage.webp', t:L('Rezervasyonu yönet','Manage booking'), d:L('Numara ve e-postayla bulunur, sayfa içi onayla iptal edilir.','Found by ID and email, cancelled with an inline confirmation.'), url:'hotel-booking-demo-ui.onrender.com/#/manage'},
+    {src:'assets/kervan_tests.webp', t:L('Test koşusu','Test run'), d:L('npm run test:ci: birim ve veri 28/28, Newman 86/86, sözleşme 11/11, Selenium 24/24.','npm run test:ci: unit and data 28/28, Newman 86/86, contract 11/11, Selenium 24/24.'), url:'npm run test:ci'}
   ],
   systems: [
     {src:'assets/securechat_1.webp', t:L('Sunucu ve istemciler','Server and clients'), d:L('TCP sunucusu ve iki istemcinin terminal çıktısı.','Terminal output of the TCP server and two clients.')},
@@ -1507,13 +1508,13 @@ function makeDiagram(host, detailHost, spec, chipsHost){
 const hotelDiagram = makeDiagram($('#hotelDiagram'), $('#hotelDetail'), {
   start: 'api',
   nodes: {
-    ui: {t:L('Arayüz','Front end'), s:'React + Vite', d:L('Kullanıcının otel arayıp seçtiği ve rezervasyonu tamamladığı katman. API yanıtlarını gösterir, formu doğrular ve onay ekranını üretir.','Where the user searches for a hotel, picks one and completes the booking. It renders API responses, validates the form and produces the confirmation screen.')},
-    api: {t:'REST API', s:'JSON Server', d:L('Mock backend. /hotels ve /bookings uç noktalarıyla veri sunar; rezervasyonlar için GET, POST, PUT ve DELETE işlemlerini destekler.','A mock back end. It serves data through /hotels and /bookings and supports GET, POST, PUT and DELETE on bookings.')},
-    db: {t:'db.json', s:L('veri kaynağı','data source'), d:L('Oteller ve rezervasyon kayıtları tek bir JSON dosyasında tutulur. Test koşullarını hazırlamak ve sıfırlamak kolaydır.','Hotels and bookings live in a single JSON file, which makes test conditions easy to set up and reset.')},
-    postman: {t:L('API testleri','API tests'), s:'Postman + Newman', d:L('Durum kodu, yanıt gövdesi ve veri doğrulaması. Pozitif, negatif ve sınır durumlarını kapsayan 70 assertion, Newman ile komut satırından da koşar.','Status codes, response bodies and data validation. 70 assertions covering positive, negative and edge cases, also runnable from the command line with Newman.')},
-    selenium: {t:L('UI testleri','UI tests'), s:'Selenium WebDriver', d:L('Gerçek bir tarayıcıda kullanıcı akışını baştan sona oynatır: arama, seçim, form ve onay. Geçersiz tarih, boş alanlar ve API erişilemezken arayüzün davranışı da test edilir.','Plays the user flow end to end in a real browser: search, selection, form and confirmation. Invalid dates, empty fields and UI behaviour when the API is unreachable are tested too.')},
-    ci: {t:'CI', s:'GitHub Actions', d:L('Her değişiklikte API ve arayüz testlerini otomatik çalıştırır, sonuçları tekrar üretilebilir kılar.','Runs the API and UI tests automatically on every change and keeps results reproducible.')},
-    render: {t:L('Dağıtım','Deployment'), s:'Render', d:L('Arayüz ve API ayrı servisler olarak canlıda. Testler yerel kopya yerine gerçek dağıtım üzerinde uçtan uca koşabiliyor.','The front end and API are live as separate services, so tests run end to end against the real deployment instead of a local copy.')}
+    ui: {t:L('Arayüz','Front end'), s:'React + Vite', d:L('Kervan arayüzü: destinasyonlar, arama, filtreler, oda seçimi, onay ve rezervasyon yönetimi. Doğrulama kuralları saf fonksiyonlarda; 16 birim testi bunları tarayıcı olmadan sınar.','The Kervan front end: destinations, search, filters, room choice, confirmation and managing a booking. Validation rules live in pure functions that 16 unit tests check without a browser.')},
+    api: {t:'REST API', s:'JSON Server', d:L('Mock backend. /hotels, /cities ve /bookings uç noktaları; sayfalama, sıralama ve X-Total-Count başlığı. Rezervasyonlar için GET, POST, PUT ve DELETE.','A mock back end with /hotels, /cities and /bookings, plus pagination, sorting and the X-Total-Count header. Bookings support GET, POST, PUT and DELETE.')},
+    db: {t:'seed.json', s:L('üretilen veri','generated data'), d:L('35 gerçek otel adı ve 6 şehirden, sabit tohumlu bir üreteçle oda, fiyat ve puan üretilir. 12 veri ve yapılandırma testi tutarlılığı denetler; db:reset her koşudan önce veriyi sıfırlar.','Rooms, prices and ratings are generated with a fixed seed from 35 real hotel names in 6 cities. 12 data and config tests check consistency, and db:reset restores the data before every run.')},
+    postman: {t:L('API testleri','API tests'), s:'Postman + Newman', d:L('20 istek, 86 assertion: durum kodları, şema, sayfalama, pozitif, negatif ve sınır durumları. Yanında node:test ile 11 sözleşme testi API\'nin şeklini ayrıca kilitler.','20 requests and 86 assertions: status codes, schema, pagination, positive, negative and edge cases. Alongside them, 11 contract tests in node:test pin down the API\'s shape.')},
+    selenium: {t:L('UI testleri','UI tests'), s:'Selenium + axe-core', d:L('Gerçek tarayıcıda 24 senaryo: rezervasyon akışı, Türkçe karakterden bağımsız şehir araması, filtre ve sıralama, oda kapasitesi, 30 gece sınırı, iptal, API erişilemezken davranış ve axe-core erişilebilirlik denetimi.','24 scenarios in a real browser: the booking flow, city search that ignores Turkish diacritics, filters and sorting, room capacity, the 30-night limit, cancelling, behaviour with the API down and an axe-core accessibility audit.')},
+    ci: {t:'CI', s:'GitHub Actions', d:L('Her değişiklikte veriyi sıfırlar, servisleri kaldırır ve katmanları sırayla koşar: birim ve veri, Newman, sözleşme, Selenium. Raporlar JUnit ve HTML olarak saklanır.','On every change it resets the data, starts the services and runs the layers in order: unit and data, Newman, contract, Selenium. Reports are kept as JUnit and HTML.')},
+    render: {t:L('Dağıtım','Deployment'), s:'Render', d:L('Arayüz ve API ayrı servisler olarak canlıda. Testler yerel kopya yerine gerçek dağıtım üzerinde de uçtan uca koşabiliyor.','The front end and API are live as separate services, so the tests can also run end to end against the real deployment.')}
   },
   extra: {},
   edges: [['ui','api','HTTP'],['api','db'],['postman','api','CRUD'],['selenium','ui',L('tarayıcı','browser')],['ci','postman'],['ci','selenium'],['render','ui','',1],['render','api','',1]],
@@ -2441,9 +2442,9 @@ const PROJECTS = [
   {id:'plcflow', world:'w-plc', title:'PLCFlow', cat:L('Derleyici, endüstriyel otomasyon','Compilers, industrial automation'),
    sum:L("Structured Text'i derleyen, sanal bir PLC'de ya da WebAssembly'de çalıştıran araç zinciri; tarayıcıda canlı demo.",'A toolchain that compiles Structured Text and runs it on a virtual PLC or as WebAssembly, with a live demo in the browser.'),
    preview:{type:'plc'}},
-  {id:'hotel', world:'w-hotel', title:'HotelBooking', cat:L('Test otomasyonu','Test automation'),
-   sum:L("Bir rezervasyon akışını API'den tarayıcıya kadar test eden otomasyon.",'Automation that tests a booking flow from the API to the browser.'),
-   preview:{type:'img', src:'assets/hotel_results.webp'}},
+  {id:'hotel', world:'w-hotel', title:'Kervan', cat:L('Test otomasyonu, otel rezervasyonu','Test automation, hotel booking'),
+   sum:L("35 gerçek otelli bir rezervasyon uygulaması; API'den tarayıcıya dört katmanda test ediliyor.",'A booking app with 35 real hotels, tested on four layers from the API to the browser.'),
+   preview:{type:'img', src:'assets/kervan_results.webp'}},
   {id:'skin', world:'w-skin', title:'Skin Cancer Detection', cat:L('Derin öğrenme, bitirme projesi','Deep learning, graduation project'),
    sum:L('Üç veri kaynağını tek tahminde birleştiren çok modlu sınıflandırma.','Multimodal classification that fuses three data sources into one prediction.'),
    preview:{type:'skin'}},
