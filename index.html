@@ -233,13 +233,6 @@ kbd{font-family:var(--ui);font-size:12px;min-width:24px;height:24px;display:inli
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 
 /* Systems */
-.term-stack{position:relative;height:min(62vh,540px)}
-.term-stack button{position:absolute;width:72%;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px -24px rgba(0,0,0,.7);transition:transform .35s var(--ease),z-index 0s}
-.term-stack button img{width:100%;height:auto}
-.term-stack button:nth-child(1){left:0;top:0;transform:rotate(-2deg)}
-.term-stack button:nth-child(2){left:13%;top:13%;transform:rotate(1deg)}
-.term-stack button:nth-child(3){left:26%;top:26%;transform:rotate(-.5deg)}
-.term-stack button:hover{transform:translateY(-6px) rotate(0);z-index:5}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:0;border-left:1px solid var(--line)}
 .flow li{position:relative;padding:8px 0 8px 22px}
 .flow li::before{content:"";position:absolute;left:-5px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
@@ -464,9 +457,7 @@ html:not(.deck) .rail{display:none}
   .chrome{padding-top:calc(env(safe-area-inset-top,0px) + 12px);background:linear-gradient(var(--bg) 55%,transparent);padding-bottom:14px;transition:none}
   .where{display:none}
   .portrait{height:auto;width:100%;max-width:440px}
-  .term-stack{height:auto;display:grid;gap:10px}
-  .term-stack button{position:static;width:100%;transform:none!important}
-  .tunnel{display:none}
+      .tunnel{display:none}
   .tl li{grid-template-columns:1fr;gap:8px}
   .tl .logo{justify-self:start;width:150px}
   .certs{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
@@ -1261,24 +1252,41 @@ html:not(.deck) .rail{display:none}
 </section>
 </div>
 
-<div class="project" id="p-securechat" data-project="securechat" hidden>
-<!-- 11 · Systems -->
-<section class="slide w-systems" id="s-sistem" data-chapter="Diğer projeler" data-chapter-en="More projects" data-title="Ağ ve eşzamanlılık" data-title-en="Networking and concurrency">
-  <div class="stage split" style="grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
+<div class="project" id="p-sealed" data-project="sealed" hidden>
+<!-- Sealed opener -->
+<section class="slide w-systems" id="s-sealed" data-chapter="Sealed" data-chapter-en="Sealed" data-title="Sealed" data-title-en="Sealed">
+  <div class="stage split">
     <div class="col stack" style="--gap:20px">
-      <h2 class="title">SecureChat</h2>
-      <p class="body" data-en="A Python chat app over TCP and UDP that encrypts messages end to end. Every layer, from discovering users on the network to encrypted messaging, was written from scratch.">TCP ve UDP üzerinde çalışan, mesajları uçtan uca şifreleyen Python sohbet uygulaması. Ağdaki kullanıcıları keşfetmekten şifreli mesajlaşmaya kadar her katman sıfırdan yazıldı.</p>
-      <ol class="flow" aria-label="SecureChat bağlantı akışı" data-en-aria-label="SecureChat connection flow">
-        <li><b data-en="UDP broadcast">UDP yayını</b><span data-en="Active users announce themselves and clients find each other.">Aktif kullanıcılar ağa varlığını duyurur, istemciler birbirini bulur.</span></li>
-        <li><b>Diffie-Hellman</b><span data-en="Both sides derive a shared secret key without ever sending it.">İki taraf, anahtarı hiç göndermeden ortak bir gizli anahtar üretir.</span></li>
-        <li><b data-en="TCP with Fernet">Fernet ile TCP</b><span data-en="Messages are symmetrically encrypted and delivered over a reliable TCP connection.">Mesajlar simetrik olarak şifrelenir ve güvenilir TCP bağlantısıyla iletilir.</span></li>
-      </ol>
-      <div class="aside-card">
-        <h3>Reader-Writer Problem</h3>
-        <p class="small" style="margin-top:6px" data-en="A semaphore-based Java solution to the classic concurrency problem: reads run concurrently, writes run alone and safely.">Klasik eşzamanlılık probleminin semafor tabanlı Java çözümü: okumalar aynı anda serbest, yazmalar tek başına ve güvenli.</p>
+      <h2 class="wordmark long">Sealed</h2>
+      <p class="lede" data-en="End-to-end encrypted messaging, seen through an attacker's eyes.">Uçtan uca şifreli mesajlaşma, saldırgan gözüyle.</p>
+      <p class="body opt" data-en="A Python relay and two clients, a terminal one and a browser one, that speak the same protocol: Ed25519 identities, an X25519 handshake, HKDF, a per-message HMAC ratchet and AES-256-GCM. In the browser lab you play the relay: read the wire, flip a bit, replay a packet or swap keys, and every attack is caught and explained.">Python ile yazılmış bir relay ve aynı protokolü konuşan iki istemci, biri terminalde biri tarayıcıda: Ed25519 kimlikler, X25519 el sıkışması, HKDF, her mesaja yeni anahtar veren HMAC ratchet ve AES-256-GCM. Tarayıcıdaki laboratuvarda relay sensin: hattı oku, bir bit değiştir, paketi tekrar gönder ya da anahtarları değiştir; her saldırı yakalanıyor ve nedeni gösteriliyor.</p>
+      <div class="metrics three">
+        <div class="metric"><b>4</b><span data-en="live attack modes in the lab">canlı saldırı modu</span></div>
+        <div class="metric"><b>71</b><span data-en="tests: pytest, Hypothesis, Playwright">test: pytest, Hypothesis, Playwright</span></div>
+        <div class="metric"><b>0</b><span data-en="bytes of plaintext reach the relay">bayt düz metin relay'e ulaşır</span></div>
+      </div>
+      <p class="stackline"><b>Python</b>, asyncio, aiohttp, WebSocket, UDP, WebCrypto, X25519, Ed25519, AES-GCM, pytest, Hypothesis, Playwright, Docker, GitHub Actions</p>
+      <div class="links">
+        <a class="btn solid" href="https://esinbegumkaya.com/Sealed/" target="_blank" rel="noopener"><span data-en="Open the lab">Laboratuvarı aç</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
+        <a class="btn" href="https://github.com/esinbegumkaya/Sealed" target="_blank" rel="noopener"><span data-en="View the code">Kodu incele</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
       </div>
     </div>
-    <div class="col term-stack" id="termStack"></div>
+    <div class="col">
+      <figure class="frame bleed-right"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url">esinbegumkaya.com/Sealed</span></div><img id="sealedCover" src="assets/sealed_lab_tr.webp" alt="" loading="lazy" class="zoomable" data-lb="sealed" data-lb-i="0"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Sealed attacks -->
+<section class="slide w-systems" id="s-sealed-lab" data-chapter="Sealed" data-chapter-en="Sealed" data-title="Saldırılar, adım adım" data-title-en="Attacks, step by step">
+  <div class="stage split" style="grid-template-columns:minmax(0,4fr) minmax(0,8fr)">
+    <div class="col stack" style="--gap:30px">
+      <h2 class="title" data-en="Attack it yourself.">Kendin saldır.</h2>
+      <ol class="steps" id="sealedSteps" aria-label="Sealed laboratuvarı adımları" data-en-aria-label="Sealed lab steps"></ol>
+    </div>
+    <div class="col viewer">
+      <figure class="frame"><div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="frame-url" id="sealedUrl">esinbegumkaya.com/Sealed</span></div><img id="sealedView" src="assets/sealed_wire_tr.webp" alt="" loading="lazy" class="zoomable"></figure>
+    </div>
   </div>
 </section>
 </div>
@@ -1390,10 +1398,13 @@ const G = {
     {src:'assets/kervan_manage.webp', t:L('Rezervasyonu yönet','Manage booking'), d:L('Numara ve e-postayla bulunur, sayfa içi onayla iptal edilir.','Found by ID and email, cancelled with an inline confirmation.'), url:'hotel-booking-demo-ui.onrender.com/#/manage'},
     {src:'assets/kervan_tests.webp', t:L('Test koşusu','Test run'), d:L('npm run test:ci: birim ve veri 28/28, Newman 86/86, sözleşme 11/11, Selenium 24/24.','npm run test:ci: unit and data 28/28, Newman 86/86, contract 11/11, Selenium 24/24.'), url:'npm run test:ci'}
   ],
-  systems: [
-    {src:'assets/securechat_1.webp', t:L('Sunucu ve istemciler','Server and clients'), d:L('TCP sunucusu ve iki istemcinin terminal çıktısı.','Terminal output of the TCP server and two clients.')},
-    {src:'assets/securechat_2.webp', t:L('Kullanıcı keşfi','User discovery'), d:L('UDP yayınıyla aktif kullanıcıların listelenmesi.','Listing active users via UDP broadcast.')},
-    {src:'assets/securechat_3.webp', t:L('Şifreli mesajlaşma','Encrypted chat'), d:L('Anahtar değişimi sonrası şifreli sohbet.','Encrypted chat after the key exchange.')}
+  sealed: [
+    {src:L('assets/sealed_lab_tr.webp','assets/sealed_lab_en.webp'), t:L('Laboratuvar','The lab'), d:L('Alice ve Bob ortada senin kontrol ettiğin relay ile konuşuyor; her mesaj yeni bir anahtarla mühürleniyor.','Alice and Bob talk through a relay you control; every message is sealed with a fresh key.'), url:'esinbegumkaya.com/Sealed'},
+    {src:L('assets/sealed_wire_tr.webp','assets/sealed_wire_en.webp'), t:L('Hattı dinle','Read the wire'), d:L('Relay yalnızca üst veriyi ve şifreli metni görür: oturum kimliği, sayaç, IV, AES-256-GCM çıktısı.','The relay sees only metadata and ciphertext: session id, counter, IV and the AES-256-GCM output.'), url:L('esinbegumkaya.com/Sealed · Dinle','esinbegumkaya.com/Sealed · Eavesdrop')},
+    {src:L('assets/sealed_tamper_tr.webp','assets/sealed_tamper_en.webp'), t:L('Bir bit değiştir','Flip a bit'), d:L('Tek bir bayt bile değişince GCM etiketi tutmaz; mesaj reddedilir, oturum durumu bozulmaz. Tekrar gönderilen paket de sayaçtan yakalanır.','Change a single byte and the GCM tag fails; the message is rejected and session state stays intact. A replayed packet is caught by its counter.'), url:L('esinbegumkaya.com/Sealed · Bit değiştir','esinbegumkaya.com/Sealed · Flip a bit')},
+    {src:L('assets/sealed_mitm_tr.webp','assets/sealed_mitm_en.webp'), t:L('Ortadaki adam','Man in the middle'), d:L('Relay kendi anahtarlarını araya sokarsa iki tarafın güvenlik numarası farklı çıkar; sesli okuyunca saldırı ortaya çıkar.','If the relay slips in its own keys, the two safety numbers differ; reading them aloud exposes the attack.'), url:L('esinbegumkaya.com/Sealed · Tam MITM','esinbegumkaya.com/Sealed · Full MITM')},
+    {src:L('assets/sealed_case_tr.webp','assets/sealed_case_en.webp'), t:L('Vaka çalışması','Case study'), d:L('İlk prototipteki ev yapımı anahtar değişiminin analizi: yalnızca 23 olası anahtar, 9 denemede kırılma ve sıfır HMAC anahtarıyla sahte mesaj.','An analysis of the first prototype\'s homemade key exchange: only 23 possible keys, cracked in 9 tries, and forged messages through an all-zero HMAC key.'), url:'esinbegumkaya.com/Sealed#crack'},
+    {src:L('assets/sealed_client_tr.webp','assets/sealed_client_en.webp'), t:L('Gerçek istemci','The real client'), d:L('Python relay\'e bağlanan tarayıcı istemcisi; anahtarı IndexedDB\'de dışarı aktarılamaz şekilde tutuyor ve terminal istemcisiyle birebir konuşuyor.','A browser client on the Python relay; it keeps a non-extractable key in IndexedDB and talks byte for byte with the terminal client.'), url:'localhost:6001'}
   ],
   mirror: [
     {src:'assets/mirror_front.webp', t:L('Çalışan saat','The working clock'), d:L('LED tünel efekti ve LCD alarm ekranı.','LED tunnel effect and the LCD alarm display.')},
@@ -1404,7 +1415,7 @@ const G = {
 
 /* ───── Lightbox ───── */
 const lb = {el:$('#lightbox'), list:[], i:0, ret:null};
-function lbShow(){const it = lb.list[lb.i]; $('#lbImg').src = it.src; $('#lbImg').alt = T(it.t); $('#lbT').textContent = T(it.t); $('#lbD').textContent = T(it.d) || ''; $('#lbPrev').hidden = $('#lbNext').hidden = lb.list.length < 2;}
+function lbShow(){const it = lb.list[lb.i]; $('#lbImg').src = T(it.src); $('#lbImg').alt = T(it.t); $('#lbT').textContent = T(it.t); $('#lbD').textContent = T(it.d) || ''; $('#lbPrev').hidden = $('#lbNext').hidden = lb.list.length < 2;}
 function lbOpen(key, i){lb.list = G[key]; lb.i = i; lb.ret = document.activeElement; lbShow(); lb.el.classList.add('open'); $('#lbClose').focus();}
 function lbClose(){lb.el.classList.remove('open'); lb.ret && lb.ret.focus();}
 function lbStep(d){lb.i = (lb.i + d + lb.list.length) % lb.list.length; lbShow();}
@@ -1547,9 +1558,24 @@ const skinDiagram = makeDiagram($('#skinDiagram'), $('#skinDetail'), {
 }, $('#skinChips'));
 
 /* ───── Systems / Mirror media ───── */
-function renderTerm(){
-  $('#termStack').innerHTML = G.systems.map((s, i) => `<button type="button" data-lb="systems" data-lb-i="${i}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${s.src}" alt="${esc(T(s.t))}" loading="lazy"></button>`).join('');
+const ss = $('#sealedSteps');
+let sealedI = 0;
+function renderSealed(){
+  $('#sealedCover').src = T(G.sealed[0].src); $('#sealedCover').alt = T(G.sealed[0].t);
+  ss.innerHTML = G.sealed.slice(1).map((s, i) => `<li><button type="button" aria-pressed="${i === sealedI}" data-i="${i}"><span class="sn">${String(i + 1).padStart(2, '0')}</span><span class="st">${esc(T(s.t))}</span><span class="sd">${esc(T(s.d))}</span></button></li>`).join('');
+  sealedSel(sealedI, true);
 }
+function sealedSel(i, now){
+  sealedI = i;
+  $$('button', ss).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
+  const v = $('#sealedView'), s = G.sealed[i + 1], src = T(s.src);
+  const done = () => { v.src = src; v.alt = T(s.t); v.dataset.lb = 'sealed'; v.dataset.lbI = i + 1; v.style.opacity = 1; };
+  $('#sealedUrl').textContent = T(s.url);
+  if (now) return done();
+  v.style.opacity = .25;
+  const img = new Image(); img.onload = img.onerror = done; img.src = src;
+}
+ss.addEventListener('click', e => { const b = e.target.closest('button'); if (b) sealedSel(+b.dataset.i); });
 function renderMirror(){
   $('#mirrorGallery').innerHTML = G.mirror.map((s, i) => `<button type="button" class="${i === 0 ? 'tall' : 'sq'}" data-lb="mirror" data-lb-i="${i}" aria-label="${esc(T(s.t))}, ${T(UI.zoom)}"><img src="${s.src}" alt="${esc(T(s.t))}" loading="lazy"></button>`).join('');
 }
@@ -2444,15 +2470,15 @@ const PROJECTS = [
   {id:'plcflow', world:'w-plc', title:'PLCFlow', cat:L('Derleyici, endüstriyel otomasyon','Compilers, industrial automation'),
    sum:L("Structured Text'i derleyen, sanal bir PLC'de ya da WebAssembly'de çalıştıran araç zinciri; süreç modelli tarayıcı playground'u.",'A toolchain that compiles Structured Text and runs it on a virtual PLC or as WebAssembly, with a browser playground and process models.'),
    preview:{type:'img', src:L('assets/plcflow_preview_tr.webp','assets/plcflow_preview_en.webp'), pos:'center'}},
+  {id:'sealed', world:'w-systems', title:'Sealed', cat:L('Ağ güvenliği, kriptografi','Network security, cryptography'),
+   sum:L('Uçtan uca şifreli mesajlaşma ve saldırıları canlı deneyebildiğin bir tarayıcı laboratuvarı.','End-to-end encrypted messaging, with a browser lab where you can try the attacks live.'),
+   preview:{type:'img', src:L('assets/sealed_preview_tr.webp','assets/sealed_preview_en.webp'), pos:'center'}},
   {id:'hotel', world:'w-hotel', title:'Kervan', cat:L('Test otomasyonu, otel rezervasyonu','Test automation, hotel booking'),
    sum:L("35 gerçek otelli bir rezervasyon uygulaması; API'den tarayıcıya dört katmanda test ediliyor.",'A booking app with 35 real hotels, tested on four layers from the API to the browser.'),
    preview:{type:'img', src:'assets/kervan_results.webp'}},
   {id:'skin', world:'w-skin', title:'Skin Cancer Detection', cat:L('Derin öğrenme, bitirme projesi','Deep learning, graduation project'),
    sum:L('Üç veri kaynağını tek tahminde birleştiren çok modlu sınıflandırma.','Multimodal classification that fuses three data sources into one prediction.'),
    preview:{type:'skin'}},
-  {id:'securechat', world:'w-systems', title:'SecureChat', cat:L('Ağ programlama, güvenlik','Networking, security'),
-   sum:L('TCP ve UDP üzerinde uçtan uca şifreli sohbet; yanında Reader-Writer.','End-to-end encrypted chat over TCP and UDP, plus Reader-Writer.'),
-   preview:{type:'img', src:'assets/securechat_2.webp'}},
   {id:'mirror', world:'w-mirror', title:'Infinity Mirror Clock', cat:L('Gömülü sistemler','Embedded systems'),
    sum:L('Arduino tabanlı, sıcaklığa ve sese tepki veren akıllı LED saat.','An Arduino smart LED clock that reacts to temperature and sound.'),
    preview:{type:'img', src:'assets/mirror_front.webp', pos:'center 58%'}}
@@ -2672,7 +2698,7 @@ fs.onclick = () => document.fullscreenElement ? document.exitFullscreen() : docu
 // Language switch
 function renderAll(){
   applyStatic();
-  renderShots(); renderPipe(); renderSteps(); renderTerm(); renderMirror(); renderHealth();
+  renderShots(); renderPipe(); renderSteps(); renderSealed(); renderMirror(); renderHealth();
   hotelDiagram.refresh(); skinDiagram.refresh(); plcDiagram.refresh(); PLC.render();
   renderHome();
   PROJECTS.forEach(p => p.slides.forEach((s, i) => { s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', `${p.title}, ${i + 1} / ${p.slides.length}: ${titleOf(s)}`); }));
