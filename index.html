@@ -1087,15 +1087,16 @@ html:not(.deck) .rail{display:none}
     <div class="col stack" style="--gap:20px">
       <h2 class="wordmark long">PLCFlow</h2>
       <p class="lede" data-en="A compiler and virtual PLC for Structured Text: from source code to a scan cycle, and on to WebAssembly.">Structured Text için bir derleyici ve sanal PLC: kaynak koddan tarama döngüsüne, oradan WebAssembly'ye.</p>
-      <p class="body opt" data-en="A C#/.NET toolchain that parses an IEC 61131-3-inspired Structured Text subset, validates it semantically, and runs it either in a deterministic scan cycle or as WebAssembly through LLVM. The same frontend gives VS Code diagnostics, hover and completion through a Language Server.">IEC 61131-3'ten esinlenen bir Structured Text alt kümesini ayrıştırıp anlamsal olarak doğrulayan, ardından deterministik bir tarama döngüsünde ya da LLVM üzerinden WebAssembly'de çalıştıran C#/.NET araç zinciri. Aynı ön uç, Language Server aracılığıyla VS Code'a teşhis, hover ve tamamlama sağlıyor.</p>
+      <p class="body opt" data-en="A C#/.NET toolchain that parses an IEC 61131-3-inspired Structured Text subset, validates it semantically, and runs it either in a deterministic scan cycle or as WebAssembly through LLVM. The same frontend powers a Language Server for VS Code, and a browser playground runs programs live against conveyor, tank and traffic-light models.">IEC 61131-3'ten esinlenen bir Structured Text alt kümesini ayrıştırıp anlamsal olarak doğrulayan, ardından deterministik bir tarama döngüsünde ya da LLVM üzerinden WebAssembly'de çalıştıran C#/.NET araç zinciri. Aynı ön uç VS Code'a Language Server sağlıyor; tarayıcıdaki playground ise konveyör, tank ve trafik ışığı modelleriyle programı canlı çalıştırıyor.</p>
       <div class="metrics three">
-        <div class="metric"><b>2</b><span data-en="backends from one AST">backend, tek AST'den</span></div>
-        <div class="metric"><b>18</b><span data-en="xUnit tests">xUnit testi</span></div>
-        <div class="metric"><b>3</b><span data-en="independent CI jobs">bağımsız CI işi</span></div>
+        <div class="metric"><b>3</b><span data-en="backends run in lockstep">backend, eş zamanlı</span></div>
+        <div class="metric"><b>40</b><span data-en="xUnit tests, incl. C# ↔ JS conformance">xUnit testi, C# ↔ JS uyumluluk dahil</span></div>
+        <div class="metric"><b>190</b><span data-en="generated programs in differential tests">üretilmiş programla diferansiyel test</span></div>
       </div>
-      <p class="stackline"><b>C#</b>, .NET 8, LLVM IR, Clang, WebAssembly, TypeScript, LSP, xUnit, Docker</p>
+      <p class="stackline"><b>C#</b>, .NET 8, LLVM IR, Clang, WebAssembly, TypeScript, LSP, xUnit, JavaScript, Playwright, Docker</p>
       <div class="links" id="plcLinks" hidden>
-        <a class="btn solid" id="plcRepo" href="#" target="_blank" rel="noopener"><span data-en="View the code">Kodu incele</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
+        <a class="btn solid" href="https://esinbegumkaya.com/PLCFlow/" target="_blank" rel="noopener"><span data-en="Open the playground">Playground'u aç</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
+        <a class="btn" id="plcRepo" href="#" target="_blank" rel="noopener"><span data-en="View the code">Kodu incele</span> <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10l6-6M5 4h5v5"/></svg></a>
       </div>
     </div>
     <div class="col">
@@ -1164,7 +1165,7 @@ html:not(.deck) .rail{display:none}
         </div>
       </div>
     </div>
-    <p class="small plc-note" data-en="The compiler here is a line-by-line JavaScript port of the C# source; the WebAssembly stage runs the real conveyor-v02.wasm built by the project's Clang/LLVM toolchain.">Buradaki derleyici C# kaynağının JavaScript'e satır satır aktarımı; WebAssembly aşaması ise projenin Clang/LLVM araç zinciriyle derlenmiş gerçek conveyor-v02.wasm dosyasını çalıştırıyor.</p>
+    <p class="small plc-note" data-en="The compiler here is a line-by-line JavaScript port of the C# source; the WebAssembly stage runs the real conveyor-v02.wasm built by the project's Clang/LLVM toolchain. The full version, with process models and signal traces, is the &lt;a href=&quot;https://esinbegumkaya.com/PLCFlow/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;PLCFlow Playground&lt;/a&gt;.">Buradaki derleyici C# kaynağının JavaScript'e satır satır aktarımı; WebAssembly aşaması ise projenin Clang/LLVM araç zinciriyle derlenmiş gerçek conveyor-v02.wasm dosyasını çalıştırıyor. Süreç modelleri ve sinyal izleriyle tam sürümü: <a href="https://esinbegumkaya.com/PLCFlow/" target="_blank" rel="noopener">PLCFlow Playground</a>.</p>
   </div>
 </section>
 </div>
@@ -1675,7 +1676,7 @@ function analyze(program){
   function typeOf(e){
     switch(e.t){
       case 'IntegerLiteralExpression':return 'Int';
-      case 'TimeLiteralExpression':return null;
+      case 'TimeLiteralExpression':add('PLCF1019',`TIME literal '${e.text}' is only allowed as a TON PT argument.`);return null;
       case 'BooleanLiteralExpression':return 'Bool';
       case 'IdentifierExpression':return symbols.has(lc(e.name))?symbols.get(lc(e.name)):undefinedSym(e.name);
       case 'MemberAccessExpression':{
@@ -1835,7 +1836,8 @@ function emitLlvm(program){
   }
   out.push('define void @scan_cycle() {','entry:');
   program.statements.forEach(stmt);body.push('  ret void');
-  return out.concat(body,['}']).join('\n')+'\n';
+  // LLVM accepts bare names of [-a-zA-Z$._0-9] only; quote the rest (e.g. @"Sayaç"), as LlvmEmitter.Symbol does.
+  return out.concat(body,['}']).join('\n').replace(/@([^\s,()"]+)/g,(m,n)=>/^[-a-zA-Z$._][-a-zA-Z$._0-9]*$/.test(n)?m:`@"${n}"`)+'\n';
 }
 
 function abiOf(program){
@@ -2440,7 +2442,7 @@ const PROJECTS = [
    sum:L('Belgelerine soru sor, kaynağıyla birlikte cevap al; hepsi kendi bilgisayarında.','Ask your documents a question and get an answer with its sources, all on your own machine.'),
    preview:{type:'img', src:'assets/recall_home.webp'}},
   {id:'plcflow', world:'w-plc', title:'PLCFlow', cat:L('Derleyici, endüstriyel otomasyon','Compilers, industrial automation'),
-   sum:L("Structured Text'i derleyen, sanal bir PLC'de ya da WebAssembly'de çalıştıran araç zinciri; tarayıcıda canlı demo.",'A toolchain that compiles Structured Text and runs it on a virtual PLC or as WebAssembly, with a live demo in the browser.'),
+   sum:L("Structured Text'i derleyen, sanal bir PLC'de ya da WebAssembly'de çalıştıran araç zinciri; süreç modelli tarayıcı playground'u.",'A toolchain that compiles Structured Text and runs it on a virtual PLC or as WebAssembly, with a browser playground and process models.'),
    preview:{type:'plc'}},
   {id:'hotel', world:'w-hotel', title:'Kervan', cat:L('Test otomasyonu, otel rezervasyonu','Test automation, hotel booking'),
    sum:L("35 gerçek otelli bir rezervasyon uygulaması; API'den tarayıcıya dört katmanda test ediliyor.",'A booking app with 35 real hotels, tested on four layers from the API to the browser.'),
